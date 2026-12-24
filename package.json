@@ -1,0 +1,17 @@
+{
+  "name": "arcadebit-sensor-lab",
+  "version": "1.0.0",
+  "private": true,
+  "description": "SENSOR:LAB - Jacdac data logger and visualiser for the Cytron ARCADE:BIT",
+  "scripts": {
+    "gen": "node tools/extract_services.js ../_research/pxt-jacdac && node tools/gen.js",
+    "setup": "pxt target arcade && pxt install",
+    "build": "node tools/gen.js && pxt build --cloud && node -e \"require('fs').copyFileSync('built/binary.hex','SensorLab-ARCADEBIT.hex')\" && echo Built SensorLab-ARCADEBIT.hex",
+    "test": "node tests/logic_test.js",
+    "test:sim": "sh tests/run_sim.sh"
+  },
+  "dependencies": {
+    "pxt": "^0.5.1",
+    "pxt-arcade": "4.2.2"
+  }
+}

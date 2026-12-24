@@ -1,0 +1,56 @@
+{
+    "name": "Sensor Lab",
+    "version": "1.0.0",
+    "description": "SENSOR:LAB - Jacdac data logger and visualiser for the Cytron ARCADE:BIT",
+    "dependencies": {
+        "hw---arcadebit": "file:hw/arcadebit-lab",
+        "serial": "*",
+        "jacdac": "github:jacdac/pxt-jacdac#v1.9.42"
+    },
+    "files": [
+        "logo.ts",
+        "ui.ts",
+        "catdata.ts",
+        "cat.ts",
+        "sfx.ts",
+        "leds.ts",
+        "save.ts",
+        "jd.ts",
+        "practice.ts",
+        "graph.ts",
+        "keys.ts",
+        "app.ts",
+        "scenes.ts",
+        "panels.ts",
+        "learn.ts",
+        "explore.ts",
+        "pract.ts",
+        "logger.ts",
+        "library.ts",
+        "help.ts",
+        "home.ts",
+        "main.ts"
+    ],
+    "supportedTargets": [
+        "arcade"
+    ],
+    "preferredEditor": "tsprj",
+    "palette": [
+        "#000000",
+        "#ffffff",
+        "#e8343a",
+        "#8c1c2a",
+        "#f49a19",
+        "#ffd84a",
+        "#8fd3ff",
+        "#a8643c",
+        "#0fa6dd",
+        "#1d3e8f",
+        "#3cb54a",
+        "#1e6b34",
+        "#8e5bd8",
+        "#9aa3b5",
+        "#4a5060",
+        "#12131c"
+    ]
+}

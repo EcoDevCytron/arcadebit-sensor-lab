@@ -1,0 +1,7 @@
+[["wait",5000],["shot",0,"01_home"],
+ ["key",0,"Space"],["wait",1500],["shot",0,"02_explore"],["key",0,"KeyX"],["wait",500],
+ ["key",0,"ArrowRight"],["key",0,"Space"],["wait",1200],["shot",0,"03_learn"],["key",0,"Space"],["wait",1200],["shot",0,"04_learn_open"],["key",0,"KeyX"],["key",0,"KeyX"],["wait",500],
+ ["key",0,"ArrowRight"],["key",0,"Space"],["wait",1200],["shot",0,"05_logger"],["key",0,"KeyX"],["wait",500],
+ ["key",0,"ArrowRight"],["key",0,"Space"],["wait",1200],["shot",0,"06_practice"],["key",0,"KeyX"],["wait",500],
+ ["key",0,"ArrowRight"],["key",0,"Space"],["wait",1200],["shot",0,"07_library"],["key",0,"Space"],["wait",1200],["shot",0,"08_lib_detail"],["key",0,"KeyX"],["key",0,"KeyX"],["wait",500],
+ ["key",0,"ArrowRight"],["key",0,"Space"],["wait",1200],["shot",0,"09_help"],["key",0,"KeyX"],["wait",800],["shot",0,"10_home_again"]]

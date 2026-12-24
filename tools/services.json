@@ -1,0 +1,5976 @@
+[
+ {
+  "dir": "accelerometer",
+  "srv": "ACCELEROMETER",
+  "id": 521405449,
+  "desc": "MakeCode support for Jacdac Accelerometer service",
+  "regs": [
+   {
+    "name": "Forces",
+    "code": 257,
+    "pack": "i12.20 i12.20 i12.20",
+    "access": "",
+    "unit": "",
+    "doc": "Indicates the current forces acting on accelerometer."
+   },
+   {
+    "name": "ForcesError",
+    "code": 262,
+    "pack": "u12.20",
+    "access": "Read-only",
+    "unit": "g",
+    "doc": "Read-only g u12.20 (uint32_t). Error on the reading value."
+   },
+   {
+    "name": "MaxForce",
+    "code": 8,
+    "pack": "u12.20",
+    "access": "Read-write",
+    "unit": "g",
+    "doc": "Read-write g u12.20 (uint32_t). Configures the range forces detected. The value will be \"rounded up\" to one of `max_forces_supported`."
+   },
+   {
+    "name": "MaxForcesSupported",
+    "code": 266,
+    "pack": "r: u12.20",
+    "access": "",
+    "unit": "",
+    "doc": "Constant. Lists values supported for writing `max_force`."
+   }
+  ],
+  "events": [
+   {
+    "name": "TiltUp",
+    "code": 129,
+    "pack": "",
+    "doc": ""
+   },
+   {
+    "name": "TiltDown",
+    "code": 130,
+    "pack": "",
+    "doc": ""
+   },
+   {
+    "name": "TiltLeft",
+    "code": 131,
+    "pack": "",
+    "doc": ""
+   },
+   {
+    "name": "TiltRight",
+    "code": 132,
+    "pack": "",
+    "doc": ""
+   },
+   {
+    "name": "FaceUp",
+    "code": 133,
+    "pack": "",
+    "doc": ""
+   },
+   {
+    "name": "FaceDown",
+    "code": 134,
+    "pack": "",
+    "doc": ""
+   },
+   {
+    "name": "Freefall",
+    "code": 135,
+    "pack": "",
+    "doc": ""
+   },
+   {
+    "name": "Shake",
+    "code": 139,
+    "pack": "",
+    "doc": ""
+   },
+   {
+    "name": "Force2g",
+    "code": 140,
+    "pack": "",
+    "doc": ""
+   },
+   {
+    "name": "Force3g",
+    "code": 136,
+    "pack": "",
+    "doc": ""
+   },
+   {
+    "name": "Force6g",
+    "code": 137,
+    "pack": "",
+    "doc": ""
+   },
+   {
+    "name": "Force8g",
+    "code": 138,
+    "pack": "",
+    "doc": ""
+   }
+  ],
+  "cmds": []
+ },
+ {
+  "dir": "acidity",
+  "srv": "ACIDITY",
+  "id": 513243333,
+  "desc": "A sensor measuring water acidity, commonly called pH.",
+  "regs": [
+   {
+    "name": "Acidity",
+    "code": 257,
+    "pack": "u4.12",
+    "access": "Read-only",
+    "unit": "pH",
+    "doc": "Read-only pH u4.12 (uint16_t). The acidity, pH, of water."
+   },
+   {
+    "name": "AcidityError",
+    "code": 262,
+    "pack": "u4.12",
+    "access": "Read-only",
+    "unit": "pH",
+    "doc": "Read-only pH u4.12 (uint16_t). Error on the acidity reading."
+   },
+   {
+    "name": "MinAcidity",
+    "code": 260,
+    "pack": "u4.12",
+    "access": "Constant",
+    "unit": "pH",
+    "doc": "Constant pH u4.12 (uint16_t). Lowest acidity that can be reported."
+   },
+   {
+    "name": "MaxAcidity",
+    "code": 261,
+    "pack": "u4.12",
+    "access": "Constant",
+    "unit": "pH",
+    "doc": "Constant pH u4.12 (uint16_t). Highest acidity that can be reported."
+   }
+  ],
+  "events": [],
+  "cmds": []
+ },
+ {
+  "dir": "air-pressure",
+  "srv": "AIR_PRESSURE",
+  "id": 504462570,
+  "desc": "A sensor measuring air pressure of outside environment.",
+  "regs": [
+   {
+    "name": "Pressure",
+    "code": 257,
+    "pack": "u22.10",
+    "access": "Read-only",
+    "unit": "hPa",
+    "doc": "Read-only hPa u22.10 (uint32_t). The air pressure."
+   },
+   {
+    "name": "PressureError",
+    "code": 262,
+    "pack": "u22.10",
+    "access": "Read-only",
+    "unit": "hPa",
+    "doc": "Read-only hPa u22.10 (uint32_t). The real pressure is between `pressure - pressure_error` and `pressure + pressure_error`."
+   },
+   {
+    "name": "MinPressure",
+    "code": 260,
+    "pack": "u22.10",
+    "access": "Constant",
+    "unit": "hPa",
+    "doc": "Constant hPa u22.10 (uint32_t). Lowest air pressure that can be reported."
+   },
+   {
+    "name": "MaxPressure",
+    "code": 261,
+    "pack": "u22.10",
+    "access": "Constant",
+    "unit": "hPa",
+    "doc": "Constant hPa u22.10 (uint32_t). Highest air pressure that can be reported."
+   }
+  ],
+  "events": [],
+  "cmds": []
+ },
+ {
+  "dir": "air-quality-index",
+  "srv": "AIR_QUALITY_INDEX",
+  "id": 346844886,
+  "desc": "The Air Quality Index is a measure of how clean or polluted air is. From min, good quality, to high, low quality.\nThe range of AQI may vary between countries (https://en.wikipedia.org/wiki/Air_quality_index).",
+  "regs": [
+   {
+    "name": "AqiIndex",
+    "code": 257,
+    "pack": "u16.16",
+    "access": "Read-only",
+    "unit": "",
+    "doc": "Read-only AQI u16.16 (uint32_t). Air quality index, typically refreshed every second."
+   },
+   {
+    "name": "AqiIndexError",
+    "code": 262,
+    "pack": "u16.16",
+    "access": "Read-only",
+    "unit": "",
+    "doc": "Read-only AQI u16.16 (uint32_t). Error on the AQI measure."
+   },
+   {
+    "name": "MinAqiIndex",
+    "code": 260,
+    "pack": "u16.16",
+    "access": "Constant",
+    "unit": "",
+    "doc": "Constant AQI u16.16 (uint32_t). Minimum AQI reading, representing a good air quality. Typically 0."
+   },
+   {
+    "name": "MaxAqiIndex",
+    "code": 261,
+    "pack": "u16.16",
+    "access": "Constant",
+    "unit": "",
+    "doc": "Constant AQI u16.16 (uint32_t). Maximum AQI reading, representing a very poor air quality."
+   }
+  ],
+  "events": [],
+  "cmds": []
+ },
+ {
+  "dir": "analog-button",
+  "srv": "ANALOG_BUTTON",
+  "id": 409316809,
+  "desc": "",
+  "regs": [
+   {
+    "name": "Pressure",
+    "code": 257,
+    "pack": "",
+    "access": "Read-only",
+    "unit": "ratio",
+    "doc": "Read-only ratio u0.16 (uint16_t). Indicates the current pressure (``force``) on the button."
+   },
+   {
+    "name": "InactiveThreshold",
+    "code": 5,
+    "pack": "",
+    "access": "Read-write",
+    "unit": "ratio",
+    "doc": "Read-write ratio u0.16 (uint16_t). Indicates the lower threshold for ``inactive`` events."
+   },
+   {
+    "name": "ActiveThreshold",
+    "code": 6,
+    "pack": "",
+    "access": "Read-write",
+    "unit": "ratio",
+    "doc": "Read-write ratio u0.16 (uint16_t). Indicates the threshold for ``active`` events."
+   },
+   {
+    "name": "Variant",
+    "code": 263,
+    "pack": "",
+    "access": "Constant",
+    "unit": "",
+    "doc": "The type of physical button."
+   }
+  ],
+  "events": [
+   {
+    "name": "Active",
+    "code": 1,
+    "pack": "",
+    "doc": ""
+   },
+   {
+    "name": "Inactive",
+    "code": 2,
+    "pack": "",
+    "doc": ""
+   }
+  ],
+  "cmds": []
+ },
+ {
+  "dir": "arcade-gamepad",
+  "srv": "ARCADE_GAMEPAD",
+  "id": 501915758,
+  "desc": "MakeCode support for Jacdac Gamepad service",
+  "regs": [
+   {
+    "name": "Buttons",
+    "code": 257,
+    "pack": "r: u8 u0.8",
+    "access": "",
+    "unit": "",
+    "doc": "`pressure` should be `0xff` for digital buttons, and proportional for analog ones."
+   },
+   {
+    "name": "AvailableButtons",
+    "code": 384,
+    "pack": "r: u8",
+    "access": "",
+    "unit": "",
+    "doc": "Constant. Indicates number of players supported and which buttons are present on the controller."
+   }
+  ],
+  "events": [
+   {
+    "name": "Down",
+    "code": 1,
+    "pack": "u8",
+    "doc": ""
+   },
+   {
+    "name": "Up",
+    "code": 2,
+    "pack": "u8",
+    "doc": ""
+   }
+  ],
+  "cmds": []
+ },
+ {
+  "dir": "arcade-screen",
+  "srv": "ARCADE_SCREEN",
+  "id": 385496805,
+  "desc": "",
+  "regs": [
+   {
+    "name": "Brightness",
+    "code": 1,
+    "pack": "",
+    "access": "Read-write",
+    "unit": "ratio",
+    "doc": "Read-write ratio u0.8 (uint8_t). Set backlight brightness. If set to `0` the display may go to sleep."
+   },
+   {
+    "name": "Palette",
+    "code": 128,
+    "pack": "",
+    "access": "",
+    "unit": "",
+    "doc": "The current palette. The color entry repeats `1 << bits_per_pixel` times. This register may be write-only."
+   }
+  ],
+  "events": [],
+  "cmds": [
+   {
+    "name": "Announce",
+    "code": 0,
+    "pack": "",
+    "doc": "No args. Announces display capabilities and logical size (320x240 screen with `Upscale2x` will report 160x120)."
+   },
+   {
+    "name": "StartUpdate",
+    "code": 129,
+    "pack": "",
+    "doc": "report Announce / / Sets the update window for subsequent `set_pixels` commands."
+   },
+   {
+    "name": "SetPixels",
+    "code": 131,
+    "pack": "",
+    "doc": "Set pixels in current window, according to current palette."
+   }
+  ]
+ },
+ {
+  "dir": "arcade-sound",
+  "srv": "ARCADE_SOUND",
+  "id": 533083654,
+  "desc": "",
+  "regs": [
+   {
+    "name": "SampleRate",
+    "code": 128,
+    "pack": "u22.10",
+    "access": "Read-write",
+    "unit": "Hz",
+    "doc": "Read-write Hz u22.10 (uint32_t). Get or set playback sample rate (in samples per second). If you set it, read it back, as the value may be rounded up or down."
+   },
+   {
+    "name": "BufferSize",
+    "code": 384,
+    "pack": "u32",
+    "access": "",
+    "unit": "",
+    "doc": "Constant B uint32_t. The size of the internal audio buffer."
+   },
+   {
+    "name": "BufferPending",
+    "code": 385,
+    "pack": "u32",
+    "access": "",
+    "unit": "",
+    "doc": "Read-only B uint32_t. How much data is still left in the buffer to play. Clients should not send more data than `buffer_size - buffer_pending`, but can keep the `buffer_pending` as low as they want to"
+   }
+  ],
+  "events": [],
+  "cmds": [
+   {
+    "name": "Play",
+    "code": 128,
+    "pack": "b",
+    "doc": "Play samples, which are single channel, signed 16-bit little endian values."
+   }
+  ]
+ },
+ {
+  "dir": "azure-iot-hub-health",
+  "srv": "AZURE_IOT_HUB_HEALTH",
+  "id": 342028028,
+  "desc": "Health and diagnostics information about the Azure Iot Hub connection.",
+  "regs": [
+   {
+    "name": "HubName",
+    "code": 384,
+    "pack": "s",
+    "access": "Read-only",
+    "unit": "",
+    "doc": "Something like `my-iot-hub.azure-devices.net` if available."
+   },
+   {
+    "name": "HubDeviceId",
+    "code": 385,
+    "pack": "s",
+    "access": "Read-only",
+    "unit": "",
+    "doc": "Device identifier in Azure Iot Hub if available."
+   },
+   {
+    "name": "ConnectionStatus",
+    "code": 386,
+    "pack": "u16",
+    "access": "Read-only",
+    "unit": "",
+    "doc": "Indicates the status of connection. A message beyond the [0..3] range represents an HTTP error code."
+   },
+   {
+    "name": "PushPeriod",
+    "code": 128,
+    "pack": "u32",
+    "access": "",
+    "unit": "ms",
+    "doc": "Read-write ms uint32_t. How often to push data to the cloud."
+   },
+   {
+    "name": "PushWatchdogPeriod",
+    "code": 129,
+    "pack": "u32",
+    "access": "Read-write",
+    "unit": "ms",
+    "doc": "Read-write ms uint32_t. If no message is published within given period, the device resets. This can be due to connectivity problems or due to the device having nothing to publish. Forced to be at leas"
+   }
+  ],
+  "events": [
+   {
+    "name": "ConnectionStatusChange",
+    "code": 3,
+    "pack": "u16",
+    "doc": ""
+   },
+   {
+    "name": "MessageSent",
+    "code": 128,
+    "pack": "",
+    "doc": ""
+   }
+  ],
+  "cmds": [
+   {
+    "name": "Connect",
+    "code": 129,
+    "pack": "",
+    "doc": "No args. Starts a connection to the IoT hub service"
+   },
+   {
+    "name": "Disconnect",
+    "code": 130,
+    "pack": "",
+    "doc": "No args. Starts disconnecting from the IoT hub service"
+   },
+   {
+    "name": "SetConnectionString",
+    "code": 134,
+    "pack": "s",
+    "doc": "Restricted command to override the existing connection string to the Azure IoT Hub."
+   }
+  ]
+ },
+ {
+  "dir": "barcode-reader",
+  "srv": "BARCODE_READER",
+  "id": 477339244,
+  "desc": "",
+  "regs": [
+   {
+    "name": "Enabled",
+    "code": 1,
+    "pack": "u8",
+    "access": "Read-write",
+    "unit": "",
+    "doc": "Turns on or off the detection of barcodes."
+   },
+   {
+    "name": "Formats",
+    "code": 384,
+    "pack": "r: u8",
+    "access": "",
+    "unit": "",
+    "doc": "Constant. Reports the list of supported barcode formats, as documented in https://developer.mozilla.org/en-US/docs/Web/API/Barcode_Detection_API."
+   }
+  ],
+  "events": [
+   {
+    "name": "Detect",
+    "code": 1,
+    "pack": "u8 s",
+    "doc": ""
+   }
+  ],
+  "cmds": []
+ },
+ {
+  "dir": "bit-radio",
+  "srv": "BIT_RADIO",
+  "id": 449414863,
+  "desc": "",
+  "regs": [
+   {
+    "name": "Enabled",
+    "code": 1,
+    "pack": "u8",
+    "access": "Read-write",
+    "unit": "",
+    "doc": "Turns on/off the radio antenna."
+   },
+   {
+    "name": "Group",
+    "code": 128,
+    "pack": "u8",
+    "access": "",
+    "unit": "",
+    "doc": "Read-write uint8_t. Group used to filter packets"
+   },
+   {
+    "name": "TransmissionPower",
+    "code": 129,
+    "pack": "u8",
+    "access": "",
+    "unit": "",
+    "doc": "Read-write uint8_t. Antenna power to increase or decrease range."
+   },
+   {
+    "name": "FrequencyBand",
+    "code": 130,
+    "pack": "u8",
+    "access": "",
+    "unit": "",
+    "doc": "Read-write uint8_t. Change the transmission and reception band of the radio to the given channel."
+   }
+  ],
+  "events": [],
+  "cmds": [
+   {
+    "name": "SendString",
+    "code": 128,
+    "pack": "s",
+    "doc": "Sends a string payload as a radio message, maximum 18 characters."
+   },
+   {
+    "name": "SendNumber",
+    "code": 129,
+    "pack": "f64",
+    "doc": "Sends a double precision number payload as a radio message"
+   },
+   {
+    "name": "SendValue",
+    "code": 130,
+    "pack": "f64 s",
+    "doc": "Sends a double precision number and a name payload as a radio message"
+   },
+   {
+    "name": "SendBuffer",
+    "code": 131,
+    "pack": "b",
+    "doc": "Sends a payload of bytes as a radio message"
+   },
+   {
+    "name": "StringReceived",
+    "code": 144,
+    "pack": "u32 u32 i8 b[1] s",
+    "doc": "Raised when a string packet is received"
+   },
+   {
+    "name": "NumberReceived",
+    "code": 145,
+    "pack": "u32 u32 i8 b[3] f64 s",
+    "doc": "Raised when a number packet is received"
+   },
+   {
+    "name": "BufferReceived",
+    "code": 146,
+    "pack": "u32 u32 i8 b[1] b",
+    "doc": "Raised when a buffer packet is received"
+   }
+  ]
+ },
+ {
+  "dir": "bootloader",
+  "srv": "BOOTLOADER",
+  "id": 536516936,
+  "desc": "",
+  "regs": [],
+  "events": [],
+  "cmds": [
+   {
+    "name": "Info",
+    "code": 0,
+    "pack": "",
+    "doc": "No args. The `service_class` is always `0x1ffa9948`. The `product_identifier` identifies the kind of firmware that \"fits\" this device."
+   },
+   {
+    "name": "SetSession",
+    "code": 129,
+    "pack": "u32",
+    "doc": "report Info / / Argument: session_id uint32_t. The flashing server should generate a random id, and use this command to set it."
+   },
+   {
+    "name": "PageData",
+    "code": 128,
+    "pack": "u32 u16 u8 u8 u32 u32 u32 u32 u32 b[208]",
+    "doc": "report SetSession / / Use to send flashing data. A physical page is split into `chunk_max + 1` chunks, where `chunk_no = 0 ... chunk_max`. Each chunk is stored "
+   }
+  ]
+ },
+ {
+  "dir": "braille-display",
+  "srv": "BRAILLE_DISPLAY",
+  "id": 331331532,
+  "desc": "A Braille pattern display module. This module display [unicode braille patterns](https://www.unicode.org/charts/PDF/U2800.pdf), country specific encoding have to be implemented by the clients.",
+  "regs": [
+   {
+    "name": "Enabled",
+    "code": 1,
+    "pack": "u8",
+    "access": "Read-write",
+    "unit": "",
+    "doc": "Determines if the braille display is active."
+   },
+   {
+    "name": "Patterns",
+    "code": 2,
+    "pack": "s",
+    "access": "Read-write",
+    "unit": "",
+    "doc": "Braille patterns to show. Must be unicode characters between `0x2800` and `0x28ff`."
+   },
+   {
+    "name": "Length",
+    "code": 385,
+    "pack": "u8",
+    "access": "",
+    "unit": "",
+    "doc": "Constant # uint8_t. Gets the number of patterns that can be displayed."
+   }
+  ],
+  "events": [],
+  "cmds": []
+ },
+ {
+  "dir": "bridge",
+  "srv": "BRIDGE",
+  "id": 535147631,
+  "desc": "",
+  "regs": [
+   {
+    "name": "Enabled",
+    "code": 1,
+    "pack": "u8",
+    "access": "Read-write",
+    "unit": "",
+    "doc": "Enables or disables the bridge."
+   }
+  ],
+  "events": [],
+  "cmds": []
+ },
+ {
+  "dir": "button",
+  "srv": "BUTTON",
+  "id": 343122531,
+  "desc": "A push-button, which returns to inactive position when not operated anymore.",
+  "regs": [
+   {
+    "name": "Pressure",
+    "code": 257,
+    "pack": "u0.16",
+    "access": "Read-only",
+    "unit": "ratio",
+    "doc": "Read-only ratio u0.16 (uint16_t). Indicates the pressure state of the button, where `0` is open."
+   },
+   {
+    "name": "Analog",
+    "code": 384,
+    "pack": "u8",
+    "access": "Constant",
+    "unit": "",
+    "doc": "Indicates if the button provides analog `pressure` readings."
+   },
+   {
+    "name": "Pressed",
+    "code": 385,
+    "pack": "u8",
+    "access": "Read-only",
+    "unit": "",
+    "doc": "Determines if the button is pressed currently."
+   }
+  ],
+  "events": [
+   {
+    "name": "Down",
+    "code": 1,
+    "pack": "",
+    "doc": ""
+   },
+   {
+    "name": "Up",
+    "code": 2,
+    "pack": "u32",
+    "doc": ""
+   },
+   {
+    "name": "Hold",
+    "code": 129,
+    "pack": "u32",
+    "doc": ""
+   }
+  ],
+  "cmds": []
+ },
+ {
+  "dir": "buzzer",
+  "srv": "BUZZER",
+  "id": 458731991,
+  "desc": "MakeCode support for Jacdac Buzzer service",
+  "regs": [
+   {
+    "name": "Volume",
+    "code": 1,
+    "pack": "u0.8",
+    "access": "Read-write",
+    "unit": "ratio",
+    "doc": "Read-write ratio u0.8 (uint8_t). The volume (duty cycle) of the buzzer."
+   }
+  ],
+  "events": [],
+  "cmds": [
+   {
+    "name": "PlayTone",
+    "code": 128,
+    "pack": "u16 u16 u16",
+    "doc": "Play a PWM tone with given period and duty for given duration. The duty is scaled down with `volume` register. To play tone at frequency `F` Hz and volume `V` ("
+   },
+   {
+    "name": "PlayNote",
+    "code": 129,
+    "pack": "u16 u0.16 u16",
+    "doc": "Play a note at the given frequency and volume."
+   }
+  ]
+ },
+ {
+  "dir": "capacitive-button",
+  "srv": "CAPACITIVE_BUTTON",
+  "id": 677752265,
+  "desc": "",
+  "regs": [
+   {
+    "name": "Threshold",
+    "code": 6,
+    "pack": "u0.16",
+    "access": "Read-write",
+    "unit": "ratio",
+    "doc": "Read-write ratio u0.16 (uint16_t). Indicates the threshold for ``up`` events."
+   }
+  ],
+  "events": [],
+  "cmds": [
+   {
+    "name": "Calibrate",
+    "code": 2,
+    "pack": "",
+    "doc": "No args. Request to calibrate the capactive. When calibration is requested, the device expects that no object is touching the button. The report indicates the c"
+   }
+  ]
+ },
+ {
+  "dir": "character-screen",
+  "srv": "CHARACTER_SCREEN",
+  "id": 523748714,
+  "desc": "A screen that displays characters.",
+  "regs": [
+   {
+    "name": "Message",
+    "code": 2,
+    "pack": "s",
+    "access": "Read-write",
+    "unit": "",
+    "doc": "Text to show. Use `\\n` to break lines."
+   },
+   {
+    "name": "Brightness",
+    "code": 1,
+    "pack": "u0.16",
+    "access": "Read-write",
+    "unit": "ratio",
+    "doc": "Read-write ratio u0.16 (uint16_t). Brightness of the screen. `0` means off."
+   },
+   {
+    "name": "Variant",
+    "code": 263,
+    "pack": "u8",
+    "access": "Constant",
+    "unit": "",
+    "doc": "Describes the type of character LED screen."
+   },
+   {
+    "name": "TextDirection",
+    "code": 130,
+    "pack": "u8",
+    "access": "Read-write",
+    "unit": "",
+    "doc": "Specifies the RTL or LTR direction of the text."
+   },
+   {
+    "name": "Rows",
+    "code": 384,
+    "pack": "u8",
+    "access": "",
+    "unit": "",
+    "doc": "Constant # uint8_t. Gets the number of rows."
+   },
+   {
+    "name": "Columns",
+    "code": 385,
+    "pack": "u8",
+    "access": "",
+    "unit": "",
+    "doc": "Constant # uint8_t. Gets the number of columns."
+   }
+  ],
+  "events": [],
+  "cmds": []
+ },
+ {
+  "dir": "cloud-adapter",
+  "srv": "CLOUD_ADAPTER",
+  "id": 341864092,
+  "desc": "Supports cloud connections.",
+  "regs": [
+   {
+    "name": "Connected",
+    "code": 384,
+    "pack": "u8",
+    "access": "Read-only",
+    "unit": "",
+    "doc": "Indicate whether we're currently connected to the cloud server. When offline, `upload` commands are queued."
+   },
+   {
+    "name": "ConnectionName",
+    "code": 385,
+    "pack": "s",
+    "access": "Read-only",
+    "unit": "",
+    "doc": "User-friendly name of the connection, typically includes name of the server and/or type of cloud service (`\"something.cloud.net (Provider IoT)\"`)."
+   }
+  ],
+  "events": [
+   {
+    "name": "OnJson",
+    "code": 128,
+    "pack": "z s",
+    "doc": ""
+   },
+   {
+    "name": "OnBinary",
+    "code": 129,
+    "pack": "z b",
+    "doc": ""
+   },
+   {
+    "name": "Change",
+    "code": 3,
+    "pack": "",
+    "doc": ""
+   }
+  ],
+  "cmds": [
+   {
+    "name": "UploadJson",
+    "code": 128,
+    "pack": "z s",
+    "doc": "Upload a JSON-encoded message to the cloud."
+   },
+   {
+    "name": "UploadBinary",
+    "code": 129,
+    "pack": "z b",
+    "doc": "Upload a binary message to the cloud."
+   }
+  ]
+ },
+ {
+  "dir": "cloud-configuration",
+  "srv": "CLOUD_CONFIGURATION",
+  "id": 342028028,
+  "desc": "",
+  "regs": [
+   {
+    "name": "ServerName",
+    "code": 384,
+    "pack": "s",
+    "access": "Read-only",
+    "unit": "",
+    "doc": "Something like `my-iot-hub.azure-devices.net` if available."
+   },
+   {
+    "name": "CloudDeviceId",
+    "code": 385,
+    "pack": "s",
+    "access": "Read-only",
+    "unit": "",
+    "doc": "Device identifier for the device in the cloud if available."
+   },
+   {
+    "name": "CloudType",
+    "code": 387,
+    "pack": "s",
+    "access": "Constant",
+    "unit": "",
+    "doc": "Cloud provider identifier."
+   },
+   {
+    "name": "ConnectionStatus",
+    "code": 386,
+    "pack": "u16",
+    "access": "Read-only",
+    "unit": "",
+    "doc": "Indicates the status of connection. A message beyond the [0..3] range represents an HTTP error code."
+   },
+   {
+    "name": "PushPeriod",
+    "code": 128,
+    "pack": "u32",
+    "access": "",
+    "unit": "ms",
+    "doc": "Read-write ms uint32_t. How often to push data to the cloud."
+   },
+   {
+    "name": "PushWatchdogPeriod",
+    "code": 129,
+    "pack": "u32",
+    "access": "Read-write",
+    "unit": "ms",
+    "doc": "Read-write ms uint32_t. If no message is published within given period, the device resets. This can be due to connectivity problems or due to the device having nothing to publish. Forced to be at leas"
+   }
+  ],
+  "events": [
+   {
+    "name": "ConnectionStatusChange",
+    "code": 3,
+    "pack": "u16",
+    "doc": ""
+   },
+   {
+    "name": "MessageSent",
+    "code": 128,
+    "pack": "",
+    "doc": ""
+   }
+  ],
+  "cmds": [
+   {
+    "name": "Connect",
+    "code": 129,
+    "pack": "",
+    "doc": "No args. Starts a connection to the cloud service"
+   },
+   {
+    "name": "Disconnect",
+    "code": 130,
+    "pack": "",
+    "doc": "No args. Starts disconnecting from the cloud service"
+   },
+   {
+    "name": "SetConnectionString",
+    "code": 134,
+    "pack": "s",
+    "doc": "Restricted command to override the existing connection string to cloud."
+   }
+  ]
+ },
+ {
+  "dir": "codal-message-bus",
+  "srv": "CODAL_MESSAGE_BUS",
+  "id": 304085021,
+  "desc": "A service that uses the [CODAL message bus](https://lancaster-university.github.io/microbit-docs/ubit/messageBus/) to send and receive small messages.",
+  "regs": [],
+  "events": [
+   {
+    "name": "Message",
+    "code": 128,
+    "pack": "u16 u16",
+    "doc": ""
+   }
+  ],
+  "cmds": [
+   {
+    "name": "Send",
+    "code": 128,
+    "pack": "u16 u16",
+    "doc": "Send a message on the CODAL bus. If `source` is `0`, it is treated as wildcard."
+   }
+  ]
+ },
+ {
+  "dir": "color",
+  "srv": "COLOR",
+  "id": 372299111,
+  "desc": "Senses RGB colors",
+  "regs": [
+   {
+    "name": "Color",
+    "code": 257,
+    "pack": "u0.16 u0.16 u0.16",
+    "access": "",
+    "unit": "",
+    "doc": "Detected color in the RGB color space."
+   }
+  ],
+  "events": [],
+  "cmds": []
+ },
+ {
+  "dir": "compass",
+  "srv": "COMPASS",
+  "id": 364362175,
+  "desc": "A sensor that measures the heading.",
+  "regs": [
+   {
+    "name": "Heading",
+    "code": 257,
+    "pack": "u16.16",
+    "access": "Read-only",
+    "unit": "",
+    "doc": "Read-only ° u16.16 (uint32_t). The heading with respect to the magnetic north."
+   },
+   {
+    "name": "Enabled",
+    "code": 1,
+    "pack": "u8",
+    "access": "Read-write",
+    "unit": "",
+    "doc": "Turn on or off the sensor. Turning on the sensor may start a calibration sequence."
+   },
+   {
+    "name": "HeadingError",
+    "code": 262,
+    "pack": "u16.16",
+    "access": "Read-only",
+    "unit": "",
+    "doc": "Read-only ° u16.16 (uint32_t). Error on the heading reading"
+   }
+  ],
+  "events": [],
+  "cmds": [
+   {
+    "name": "Calibrate",
+    "code": 2,
+    "pack": "",
+    "doc": "No args. Starts a calibration sequence for the compass."
+   }
+  ]
+ },
+ {
+  "dir": "control",
+  "srv": "CONTROL",
+  "id": 0,
+  "desc": "",
+  "regs": [
+   {
+    "name": "ResetIn",
+    "code": 128,
+    "pack": "u32",
+    "access": "",
+    "unit": "",
+    "doc": "Read-write μs uint32_t. When set to value other than `0`, it asks the device to reset after specified number of microseconds. This is typically used to implement watchdog functionality, where a brain "
+   },
+   {
+    "name": "DeviceDescription",
+    "code": 384,
+    "pack": "s",
+    "access": "Constant",
+    "unit": "",
+    "doc": "Identifies the type of hardware (eg., ACME Corp. Servo X-42 Rev C)"
+   },
+   {
+    "name": "ProductIdentifier",
+    "code": 385,
+    "pack": "u32",
+    "access": "",
+    "unit": "",
+    "doc": "Constant uint32_t. A numeric code for the string above; used to identify firmware images and devices."
+   },
+   {
+    "name": "BootloaderProductIdentifier",
+    "code": 388,
+    "pack": "u32",
+    "access": "",
+    "unit": "",
+    "doc": "Constant uint32_t. Typically the same as `product_identifier` unless device was flashed by hand; the bootloader will respond to that code."
+   },
+   {
+    "name": "FirmwareVersion",
+    "code": 389,
+    "pack": "s",
+    "access": "Constant",
+    "unit": "",
+    "doc": "A string describing firmware version; typically semver."
+   },
+   {
+    "name": "McuTemperature",
+    "code": 386,
+    "pack": "i16",
+    "access": "Read-only",
+    "unit": "°C",
+    "doc": "Read-only °C int16_t. MCU temperature in degrees Celsius (approximate)."
+   },
+   {
+    "name": "Uptime",
+    "code": 390,
+    "pack": "u64",
+    "access": "",
+    "unit": "",
+    "doc": "Read-only μs uint64_t. Number of microseconds since boot."
+   }
+  ],
+  "events": [],
+  "cmds": [
+   {
+    "name": "Services",
+    "code": 0,
+    "pack": "",
+    "doc": "No args. The `restart_counter` is computed from the `flags & RestartCounterSteady`, starts at `0x1` and increments by one until it reaches `0xf`, then it stays "
+   },
+   {
+    "name": "Noop",
+    "code": 128,
+    "pack": "",
+    "doc": "report Services / / No args. Do nothing. Always ignored. Can be used to test ACKs."
+   },
+   {
+    "name": "Identify",
+    "code": 129,
+    "pack": "",
+    "doc": "No args. Blink the status LED (262ms on, 262ms off, four times, with the blue LED) or otherwise draw user's attention to device with no status light. For device"
+   },
+   {
+    "name": "Reset",
+    "code": 130,
+    "pack": "",
+    "doc": "No args. Reset device. ACK may or may not be sent."
+   },
+   {
+    "name": "FloodPing",
+    "code": 131,
+    "pack": "u32 u32 u8",
+    "doc": "The device will respond `num_responses` times, as fast as it can, setting the `counter` field in the report to `start_counter`, then `start_counter + 1`, ..., a"
+   },
+   {
+    "name": "SetStatusLight",
+    "code": 132,
+    "pack": "u8 u8 u8 u8",
+    "doc": "report FloodPing / / Initiates a color transition of the status light from its current color to the one specified. The transition will complete in about `512 / "
+   },
+   {
+    "name": "Proxy",
+    "code": 133,
+    "pack": "",
+    "doc": "No args. Force client device into proxy mode."
+   },
+   {
+    "name": "ReliableCommands",
+    "code": 134,
+    "pack": "u32",
+    "doc": "This opens a pipe to the device to provide an alternative, reliable transport of actions (and possibly other commands). The commands are wrapped as pipe data pa"
+   },
+   {
+    "name": "Standby",
+    "code": 135,
+    "pack": "u32",
+    "doc": "report ReliableCommands / / Argument: duration ms uint32_t. Attempt to put devices into lowest power sleep mode for a specified time - most likely involving a f"
+   }
+  ]
+ },
+ {
+  "dir": "cursor-character-screen",
+  "srv": "CURSOR_CHARACTER_SCREEN",
+  "id": 425648483,
+  "desc": "A screen that displays characters, typically a LCD/OLED character screen.",
+  "regs": [
+   {
+    "name": "Enabled",
+    "code": 1,
+    "pack": "u0.16",
+    "access": "Read-write",
+    "unit": "ratio",
+    "doc": "Read-write ratio u0.16 (uint16_t). Enable or disable the screen."
+   },
+   {
+    "name": "Rows",
+    "code": 384,
+    "pack": "u8",
+    "access": "",
+    "unit": "",
+    "doc": "Constant # uint8_t. Gets the number of rows."
+   },
+   {
+    "name": "Columns",
+    "code": 385,
+    "pack": "u8",
+    "access": "",
+    "unit": "",
+    "doc": "Constant # uint8_t. Gets the number of columns."
+   }
+  ],
+  "events": [],
+  "cmds": [
+   {
+    "name": "Home",
+    "code": 131,
+    "pack": "",
+    "doc": "No args. Returns the cursor to the upper-left corner."
+   },
+   {
+    "name": "Clear",
+    "code": 132,
+    "pack": "",
+    "doc": "No args. Clears the display."
+   },
+   {
+    "name": "SetCursor",
+    "code": 133,
+    "pack": "u8 u8",
+    "doc": "Sets the x / y position of cursor in the character grid."
+   },
+   {
+    "name": "Show",
+    "code": 134,
+    "pack": "s",
+    "doc": "Shows a message at the current cursor position."
+   }
+  ]
+ },
+ {
+  "dir": "dashboard",
+  "srv": "DASHBOARD",
+  "id": 468029703,
+  "desc": "",
+  "regs": [],
+  "events": [],
+  "cmds": []
+ },
+ {
+  "dir": "dc-current-measurement",
+  "srv": "DC_CURRENT_MEASUREMENT",
+  "id": 420661422,
+  "desc": "A service that reports a current measurement.",
+  "regs": [
+   {
+    "name": "MeasurementName",
+    "code": 386,
+    "pack": "s",
+    "access": "Constant",
+    "unit": "",
+    "doc": "A string containing the net name that is being measured e.g. `POWER_DUT` or a reference e.g. `DIFF_DEV1_DEV2`. These constants can be used to identify a measurement from client code."
+   },
+   {
+    "name": "Measurement",
+    "code": 257,
+    "pack": "f64",
+    "access": "Read-only",
+    "unit": "A",
+    "doc": "The current measurement."
+   },
+   {
+    "name": "MeasurementError",
+    "code": 262,
+    "pack": "f64",
+    "access": "Read-only",
+    "unit": "A",
+    "doc": "Absolute error on the reading value."
+   },
+   {
+    "name": "MinMeasurement",
+    "code": 260,
+    "pack": "f64",
+    "access": "Constant",
+    "unit": "A",
+    "doc": "Minimum measurable current"
+   },
+   {
+    "name": "MaxMeasurement",
+    "code": 261,
+    "pack": "f64",
+    "access": "Constant",
+    "unit": "A",
+    "doc": "Maximum measurable current"
+   }
+  ],
+  "events": [],
+  "cmds": []
+ },
+ {
+  "dir": "dc-voltage-measurement",
+  "srv": "DC_VOLTAGE_MEASUREMENT",
+  "id": 372485145,
+  "desc": "A service that reports a voltage measurement.",
+  "regs": [
+   {
+    "name": "MeasurementType",
+    "code": 385,
+    "pack": "u8",
+    "access": "Constant",
+    "unit": "",
+    "doc": "The type of measurement that is taking place. Absolute results are measured with respect to ground, whereas differential results are measured against another signal that is not ground."
+   },
+   {
+    "name": "MeasurementName",
+    "code": 386,
+    "pack": "s",
+    "access": "Constant",
+    "unit": "",
+    "doc": "A string containing the net name that is being measured e.g. `POWER_DUT` or a reference e.g. `DIFF_DEV1_DEV2`. These constants can be used to identify a measurement from client code."
+   },
+   {
+    "name": "Measurement",
+    "code": 257,
+    "pack": "f64",
+    "access": "Read-only",
+    "unit": "V",
+    "doc": "The voltage measurement."
+   },
+   {
+    "name": "MeasurementError",
+    "code": 262,
+    "pack": "f64",
+    "access": "Read-only",
+    "unit": "V",
+    "doc": "Absolute error on the reading value."
+   },
+   {
+    "name": "MinMeasurement",
+    "code": 260,
+    "pack": "f64",
+    "access": "Constant",
+    "unit": "V",
+    "doc": "Minimum measurable current"
+   },
+   {
+    "name": "MaxMeasurement",
+    "code": 261,
+    "pack": "f64",
+    "access": "Constant",
+    "unit": "V",
+    "doc": "Maximum measurable current"
+   }
+  ],
+  "events": [],
+  "cmds": []
+ },
+ {
+  "dir": "device-script-condition",
+  "srv": "DEVICE_SCRIPT_CONDITION",
+  "id": 295074157,
+  "desc": "",
+  "regs": [],
+  "events": [
+   {
+    "name": "Signalled",
+    "code": 3,
+    "pack": "",
+    "doc": ""
+   }
+  ],
+  "cmds": [
+   {
+    "name": "Signal",
+    "code": 128,
+    "pack": "",
+    "doc": "No args. Triggers a `signalled` event."
+   }
+  ]
+ },
+ {
+  "dir": "device-script-manager",
+  "srv": "DEVICE_SCRIPT_MANAGER",
+  "id": 288680491,
+  "desc": "",
+  "regs": [
+   {
+    "name": "Running",
+    "code": 128,
+    "pack": "u8",
+    "access": "Read-write",
+    "unit": "",
+    "doc": "Indicates if the program is currently running. To restart the program, stop it (write `0`), read back the register to make sure it's stopped, start it, and read back."
+   },
+   {
+    "name": "Autostart",
+    "code": 129,
+    "pack": "u8",
+    "access": "Read-write",
+    "unit": "",
+    "doc": "Indicates wheather the program should be re-started upon `reboot()` or `panic()`. Defaults to `true`."
+   },
+   {
+    "name": "ProgramSize",
+    "code": 384,
+    "pack": "u32",
+    "access": "",
+    "unit": "",
+    "doc": "Read-only uint32_t. The size of current program."
+   },
+   {
+    "name": "ProgramHash",
+    "code": 385,
+    "pack": "u32",
+    "access": "",
+    "unit": "",
+    "doc": "Read-only uint32_t. Return FNV1A hash of the current bytecode."
+   },
+   {
+    "name": "ProgramSha256",
+    "code": 386,
+    "pack": "b[32]",
+    "access": "",
+    "unit": "",
+    "doc": "Read-only bytes. Return 32-byte long SHA-256 hash of the current bytecode."
+   },
+   {
+    "name": "RuntimeVersion",
+    "code": 387,
+    "pack": "u16 u8 u8",
+    "access": "",
+    "unit": "",
+    "doc": "Returns the runtime version number compatible with [Semver](https://semver.org/). When read as 32-bit little endian integer a version `7.15.500` would be `0x07_0F_01F4`."
+   },
+   {
+    "name": "ProgramName",
+    "code": 388,
+    "pack": "s",
+    "access": "Read-only",
+    "unit": "",
+    "doc": "The name of currently running program. The compiler takes is from `package.json`."
+   },
+   {
+    "name": "ProgramVersion",
+    "code": 389,
+    "pack": "s",
+    "access": "Read-only",
+    "unit": "",
+    "doc": "The version number of currently running program. The compiler takes is from `package.json` and `git`."
+   }
+  ],
+  "events": [
+   {
+    "name": "ProgramPanic",
+    "code": 128,
+    "pack": "u32 u32",
+    "doc": ""
+   },
+   {
+    "name": "ProgramChange",
+    "code": 3,
+    "pack": "",
+    "doc": ""
+   }
+  ],
+  "cmds": [
+   {
+    "name": "DeployBytecode",
+    "code": 128,
+    "pack": "u32",
+    "doc": "Open pipe for streaming in the bytecode of the program. The size of the bytecode has to be declared upfront. To clear the program, use `bytecode_size == 0`. The"
+   },
+   {
+    "name": "ReadBytecode",
+    "code": 129,
+    "pack": "b[12]",
+    "doc": "report DeployBytecode / / Argument: bytecode pipe (bytes). Get the current bytecode deployed on device."
+   }
+  ]
+ },
+ {
+  "dir": "devs-dbg",
+  "srv": "DEVS_DBG",
+  "id": 358308672,
+  "desc": "",
+  "regs": [
+   {
+    "name": "Enabled",
+    "code": 1,
+    "pack": "u8",
+    "access": "Read-write",
+    "unit": "",
+    "doc": "Turn on/off the debugger interface."
+   },
+   {
+    "name": "BreakAtUnhandledExn",
+    "code": 128,
+    "pack": "u8",
+    "access": "Read-write",
+    "unit": "",
+    "doc": "Wheather to place breakpoint at unhandled exception."
+   },
+   {
+    "name": "BreakAtHandledExn",
+    "code": 129,
+    "pack": "u8",
+    "access": "Read-write",
+    "unit": "",
+    "doc": "Wheather to place breakpoint at handled exception."
+   },
+   {
+    "name": "IsSuspended",
+    "code": 384,
+    "pack": "u8",
+    "access": "Read-only",
+    "unit": "",
+    "doc": "Indicates if the program is currently suspended. Most commands can only be executed when the program is suspended."
+   }
+  ],
+  "events": [
+   {
+    "name": "Suspended",
+    "code": 128,
+    "pack": "u32 u8",
+    "doc": ""
+   }
+  ],
+  "cmds": [
+   {
+    "name": "ReadFibers",
+    "code": 128,
+    "pack": "b[12]",
+    "doc": "List the currently running fibers (threads)."
+   },
+   {
+    "name": "ReadStack",
+    "code": 129,
+    "pack": "b[12] u32",
+    "doc": "List stack frames in a fiber."
+   },
+   {
+    "name": "ReadIndexedValues",
+    "code": 130,
+    "pack": "b[12] u32 u8 u8 u16 u16",
+    "doc": "Read variable slots in a stack frame, elements of an array, etc."
+   },
+   {
+    "name": "ReadNamedValues",
+    "code": 131,
+    "pack": "b[12] u32 u8",
+    "doc": "Read variable slots in an object."
+   },
+   {
+    "name": "ReadValue",
+    "code": 132,
+    "pack": "u32 u8",
+    "doc": "Read a specific value."
+   },
+   {
+    "name": "ReadBytes",
+    "code": 133,
+    "pack": "b[12] u32 u8 u8 u16 u16",
+    "doc": "report ReadValue / / Read bytes of a string (UTF8) or buffer value."
+   },
+   {
+    "name": "SetBreakpoints",
+    "code": 144,
+    "pack": "r: u32",
+    "doc": "Set breakpoint(s) at a location(s)."
+   },
+   {
+    "name": "ClearBreakpoints",
+    "code": 145,
+    "pack": "r: u32",
+    "doc": "Clear breakpoint(s) at a location(s)."
+   },
+   {
+    "name": "ClearAllBreakpoints",
+    "code": 146,
+    "pack": "",
+    "doc": "No args. Clear all breakpoints."
+   },
+   {
+    "name": "Resume",
+    "code": 147,
+    "pack": "",
+    "doc": "No args. Resume program execution after a breakpoint was hit."
+   },
+   {
+    "name": "Halt",
+    "code": 148,
+    "pack": "",
+    "doc": "No args. Try suspending current program. Client needs to wait for `suspended` event afterwards."
+   },
+   {
+    "name": "RestartAndHalt",
+    "code": 149,
+    "pack": "",
+    "doc": "No args. Run the program from the beginning and halt on first instruction."
+   },
+   {
+    "name": "Step",
+    "code": 150,
+    "pack": "u32 u16 u16 r: u32",
+    "doc": "Set breakpoints that only trigger in the specified stackframe and resume program. The breakpoints are cleared automatically on next suspension (regardless of th"
+   }
+  ]
+ },
+ {
+  "dir": "distance",
+  "srv": "DISTANCE",
+  "id": 337275786,
+  "desc": "A sensor that determines the distance of an object without any physical contact involved.",
+  "regs": [
+   {
+    "name": "Distance",
+    "code": 257,
+    "pack": "u16.16",
+    "access": "Read-only",
+    "unit": "m",
+    "doc": "Read-only m u16.16 (uint32_t). Current distance from the object"
+   },
+   {
+    "name": "DistanceError",
+    "code": 262,
+    "pack": "u16.16",
+    "access": "Read-only",
+    "unit": "m",
+    "doc": "Read-only m u16.16 (uint32_t). Absolute error on the reading value."
+   },
+   {
+    "name": "MinRange",
+    "code": 260,
+    "pack": "u16.16",
+    "access": "Constant",
+    "unit": "m",
+    "doc": "Constant m u16.16 (uint32_t). Minimum measurable distance"
+   },
+   {
+    "name": "MaxRange",
+    "code": 261,
+    "pack": "u16.16",
+    "access": "Constant",
+    "unit": "m",
+    "doc": "Constant m u16.16 (uint32_t). Maximum measurable distance"
+   },
+   {
+    "name": "Variant",
+    "code": 263,
+    "pack": "u8",
+    "access": "Constant",
+    "unit": "",
+    "doc": "Determines the type of sensor used."
+   }
+  ],
+  "events": [],
+  "cmds": []
+ },
+ {
+  "dir": "dmx",
+  "srv": "DMX",
+  "id": 298814469,
+  "desc": "A service that can send DMX512-A packets with limited size. This service is designed to allow tinkering with a few DMX devices, but only allows 235 channels. More about DMX at https://en.wikipedia.org/wiki/DMX512.",
+  "regs": [
+   {
+    "name": "Enabled",
+    "code": 1,
+    "pack": "u8",
+    "access": "Read-write",
+    "unit": "",
+    "doc": "Determines if the DMX bridge is active."
+   }
+  ],
+  "events": [],
+  "cmds": [
+   {
+    "name": "Send",
+    "code": 128,
+    "pack": "b",
+    "doc": "Send a DMX packet, up to 236bytes long, including the start code."
+   }
+  ]
+ },
+ {
+  "dir": "dot-matrix",
+  "srv": "DOT_MATRIX",
+  "id": 286070091,
+  "desc": "A rectangular dot matrix display, made of monochrome LEDs or braille pins.",
+  "regs": [
+   {
+    "name": "Dots",
+    "code": 2,
+    "pack": "b",
+    "access": "",
+    "unit": "",
+    "doc": "Read-write bytes. The state of the screen where dot on/off state is stored as a bit, column by column. The column should be byte aligned."
+   },
+   {
+    "name": "Brightness",
+    "code": 1,
+    "pack": "u0.8",
+    "access": "Read-write",
+    "unit": "ratio",
+    "doc": "Read-write ratio u0.8 (uint8_t). Reads the general brightness of the display, brightness for LEDs. `0` when the screen is off."
+   },
+   {
+    "name": "Rows",
+    "code": 385,
+    "pack": "u16",
+    "access": "",
+    "unit": "",
+    "doc": "Constant # uint16_t. Number of rows on the screen"
+   },
+   {
+    "name": "Columns",
+    "code": 386,
+    "pack": "u16",
+    "access": "",
+    "unit": "",
+    "doc": "Constant # uint16_t. Number of columns on the screen"
+   },
+   {
+    "name": "Variant",
+    "code": 263,
+    "pack": "u8",
+    "access": "Constant",
+    "unit": "",
+    "doc": "Describes the type of matrix used."
+   }
+  ],
+  "events": [],
+  "cmds": []
+ },
+ {
+  "dir": "dual-motors",
+  "srv": "DUAL_MOTORS",
+  "id": 355063095,
+  "desc": "A synchronized pair of motors.",
+  "regs": [
+   {
+    "name": "Speed",
+    "code": 2,
+    "pack": "i1.15 i1.15",
+    "access": "",
+    "unit": "",
+    "doc": "Relative speed of the motors. Use positive/negative values to run the motor forwards and backwards. A speed of ``0`` while ``enabled`` acts as brake."
+   },
+   {
+    "name": "Enabled",
+    "code": 1,
+    "pack": "u8",
+    "access": "Read-write",
+    "unit": "",
+    "doc": "Turn the power to the motors on/off."
+   },
+   {
+    "name": "LoadTorque",
+    "code": 384,
+    "pack": "u16.16",
+    "access": "Constant",
+    "unit": "kg",
+    "doc": "Constant kg/cm u16.16 (uint32_t). Torque required to produce the rated power of an each electrical motor at load speed."
+   },
+   {
+    "name": "LoadRotationSpeed",
+    "code": 385,
+    "pack": "u16.16",
+    "access": "Constant",
+    "unit": "rpm",
+    "doc": "Constant rpm u16.16 (uint32_t). Revolutions per minute of the motor under full load."
+   },
+   {
+    "name": "Reversible",
+    "code": 386,
+    "pack": "u8",
+    "access": "Constant",
+    "unit": "",
+    "doc": "Indicates if the motors can run backwards."
+   }
+  ],
+  "events": [],
+  "cmds": []
+ },
+ {
+  "dir": "e-co2",
+  "srv": "E_CO2",
+  "id": 379362758,
+  "desc": "Measures equivalent CO₂ levels.",
+  "regs": [
+   {
+    "name": "ECO2",
+    "code": 257,
+    "pack": "u22.10",
+    "access": "Read-only",
+    "unit": "ppm",
+    "doc": "Read-only ppm u22.10 (uint32_t). Equivalent CO₂ (eCO₂) readings."
+   },
+   {
+    "name": "ECO2Error",
+    "code": 262,
+    "pack": "u22.10",
+    "access": "Read-only",
+    "unit": "ppm",
+    "doc": "Read-only ppm u22.10 (uint32_t). Error on the reading value."
+   },
+   {
+    "name": "MinECO2",
+    "code": 260,
+    "pack": "u22.10",
+    "access": "Constant",
+    "unit": "ppm",
+    "doc": "Constant ppm u22.10 (uint32_t). Minimum measurable value"
+   },
+   {
+    "name": "MaxECO2",
+    "code": 261,
+    "pack": "u22.10",
+    "access": "Constant",
+    "unit": "ppm",
+    "doc": "Constant ppm u22.10 (uint32_t). Minimum measurable value"
+   },
+   {
+    "name": "Variant",
+    "code": 263,
+    "pack": "u8",
+    "access": "Constant",
+    "unit": "",
+    "doc": "Type of physical sensor and capabilities."
+   }
+  ],
+  "events": [],
+  "cmds": []
+ },
+ {
+  "dir": "electrical-conductivity",
+  "srv": "ELECTRICAL_CONDUCTIVITY",
+  "id": 522154615,
+  "desc": "A sensor that measures electrical conductivity (EC) of a medium.",
+  "regs": [
+   {
+    "name": "ElectricalConductivity",
+    "code": 257,
+    "pack": "u22.10",
+    "access": "Read-only",
+    "unit": "uS/cm",
+    "doc": "Read-only uS/cm u22.10 (uint32_t). The EC reading of the sensor."
+   },
+   {
+    "name": "ElectricalConductivityError",
+    "code": 262,
+    "pack": "u22.10",
+    "access": "Read-only",
+    "unit": "uS/cm",
+    "doc": "Read-only uS/cm u22.10 (uint32_t). The error on the EC reading."
+   },
+   {
+    "name": "MinElectricalConductivity",
+    "code": 260,
+    "pack": "u22.10",
+    "access": "Constant",
+    "unit": "uS/cm",
+    "doc": "Constant uS/cm u22.10 (uint32_t). Lowest EC that can be reported."
+   },
+   {
+    "name": "MaxElectricalConductivity",
+    "code": 261,
+    "pack": "u22.10",
+    "access": "Constant",
+    "unit": "uS/cm",
+    "doc": "Constant uS/cm u22.10 (uint32_t). Highest EC that can be reported."
+   }
+  ],
+  "events": [],
+  "cmds": []
+ },
+ {
+  "dir": "flex",
+  "srv": "FLEX",
+  "id": 524797638,
+  "desc": "A bending or deflection sensor.",
+  "regs": [
+   {
+    "name": "Bending",
+    "code": 257,
+    "pack": "i1.15",
+    "access": "Read-only",
+    "unit": "ratio",
+    "doc": "Read-only ratio i1.15 (int16_t). A measure of the bending."
+   },
+   {
+    "name": "Length",
+    "code": 384,
+    "pack": "u16",
+    "access": "",
+    "unit": "mm",
+    "doc": "Constant mm uint16_t. Length of the flex sensor"
+   }
+  ],
+  "events": [],
+  "cmds": []
+ },
+ {
+  "dir": "gamepad",
+  "srv": "GAMEPAD",
+  "id": 277836886,
+  "desc": "MakeCode support for Jacdac Gamepad service",
+  "regs": [
+   {
+    "name": "Direction",
+    "code": 257,
+    "pack": "u32 i1.15 i1.15",
+    "access": "",
+    "unit": "",
+    "doc": "If the gamepad is analog, the directional buttons should be \"simulated\", based on gamepad position (`Left` is `{ x = -1, y = 0 }`, `Up` is `{ x = 0, y = -1}`). If the gamepad is digital, then each dir"
+   },
+   {
+    "name": "Variant",
+    "code": 263,
+    "pack": "u8",
+    "access": "Constant",
+    "unit": "",
+    "doc": "The type of physical gamepad."
+   },
+   {
+    "name": "ButtonsAvailable",
+    "code": 384,
+    "pack": "u32",
+    "access": "Constant",
+    "unit": "",
+    "doc": "Indicates a bitmask of the buttons that are mounted on the gamepad. If the `Left`/`Up`/`Right`/`Down` buttons are marked as available here, the gamepad is digital. Even when marked as not available, t"
+   }
+  ],
+  "events": [
+   {
+    "name": "ButtonsChanged",
+    "code": 3,
+    "pack": "u32",
+    "doc": ""
+   }
+  ],
+  "cmds": []
+ },
+ {
+  "dir": "gpio",
+  "srv": "GPIO",
+  "id": 282614377,
+  "desc": "",
+  "regs": [
+   {
+    "name": "State",
+    "code": 257,
+    "pack": "b",
+    "access": "Read-only",
+    "unit": "",
+    "doc": "Read-only digital_values bytes. For every pin set to `Input ` the corresponding bit in `digital_values` will be `1` if and only if the pin is high. For other pins, the bit is `0`. This is normally str"
+   },
+   {
+    "name": "NumPins",
+    "code": 384,
+    "pack": "u8",
+    "access": "",
+    "unit": "",
+    "doc": "Read-only # uint8_t. Number of pins that can be operated through this service."
+   }
+  ],
+  "events": [],
+  "cmds": [
+   {
+    "name": "Configure",
+    "code": 128,
+    "pack": "r: u8 u8",
+    "doc": "Configure (including setting the value) zero or more pins. `Alternative` settings means the pin is controlled by other service (SPI, I2C, UART, PWM, etc.)."
+   },
+   {
+    "name": "PinInfo",
+    "code": 129,
+    "pack": "u8",
+    "doc": "Report capabilities and name of a pin."
+   },
+   {
+    "name": "PinByLabel",
+    "code": 131,
+    "pack": "s",
+    "doc": "report PinInfo / / Argument: label string (bytes). This responds with `pin_info` report."
+   },
+   {
+    "name": "PinByHwPin",
+    "code": 132,
+    "pack": "u8",
+    "doc": "report PinByLabel / / Argument: hw_pin uint8_t. This responds with `pin_info` report."
+   }
+  ]
+ },
+ {
+  "dir": "gyroscope",
+  "srv": "GYROSCOPE",
+  "id": 505087730,
+  "desc": "A 3-axis gyroscope.",
+  "regs": [
+   {
+    "name": "RotationRates",
+    "code": 257,
+    "pack": "i12.20 i12.20 i12.20",
+    "access": "",
+    "unit": "",
+    "doc": "Indicates the current rates acting on gyroscope."
+   },
+   {
+    "name": "RotationRatesError",
+    "code": 262,
+    "pack": "u12.20",
+    "access": "Read-only",
+    "unit": "°/s",
+    "doc": "Read-only °/s u12.20 (uint32_t). Error on the reading value."
+   },
+   {
+    "name": "MaxRate",
+    "code": 8,
+    "pack": "u12.20",
+    "access": "Read-write",
+    "unit": "°/s",
+    "doc": "Read-write °/s u12.20 (uint32_t). Configures the range of rotation rates. The value will be \"rounded up\" to one of `max_rates_supported`."
+   },
+   {
+    "name": "MaxRatesSupported",
+    "code": 266,
+    "pack": "r: u12.20",
+    "access": "",
+    "unit": "",
+    "doc": "Constant. Lists values supported for writing `max_rate`."
+   }
+  ],
+  "events": [],
+  "cmds": []
+ },
+ {
+  "dir": "heart-rate",
+  "srv": "HEART_RATE",
+  "id": 376204740,
+  "desc": "A sensor approximating the heart rate. \n\n\n**Jacdac is NOT suitable for medical devices and should NOT be used in any kind of device to diagnose or treat any medical conditions.**",
+  "regs": [
+   {
+    "name": "HeartRate",
+    "code": 257,
+    "pack": "u16.16",
+    "access": "Read-only",
+    "unit": "bpm",
+    "doc": "Read-only bpm u16.16 (uint32_t). The estimated heart rate."
+   },
+   {
+    "name": "HeartRateError",
+    "code": 262,
+    "pack": "u16.16",
+    "access": "Read-only",
+    "unit": "bpm",
+    "doc": "Read-only bpm u16.16 (uint32_t). The estimated error on the reported sensor data."
+   },
+   {
+    "name": "Variant",
+    "code": 263,
+    "pack": "u8",
+    "access": "Constant",
+    "unit": "",
+    "doc": "The type of physical sensor"
+   }
+  ],
+  "events": [],
+  "cmds": []
+ },
+ {
+  "dir": "hid-adapter",
+  "srv": "HID_ADAPTER",
+  "id": 509040821,
+  "desc": "",
+  "regs": [
+   {
+    "name": "NumConfigurations",
+    "code": 128,
+    "pack": "",
+    "access": "",
+    "unit": "",
+    "doc": "Read-write uint8_t. The number of configurations stored on the server."
+   },
+   {
+    "name": "CurrentConfiguration",
+    "code": 129,
+    "pack": "",
+    "access": "",
+    "unit": "",
+    "doc": "Read-write uint8_t. The current configuration the server is using."
+   }
+  ],
+  "events": [
+   {
+    "name": "Changed",
+    "code": 3,
+    "pack": "",
+    "doc": ""
+   }
+  ],
+  "cmds": [
+   {
+    "name": "GetConfiguration",
+    "code": 128,
+    "pack": "",
+    "doc": "Retrieves a configuration stored on the server. If the configuration does not exist, an empty report will be returned"
+   },
+   {
+    "name": "SetBinding",
+    "code": 130,
+    "pack": "",
+    "doc": "Stores the given binding on the server. If a binding exists at this index, the new binding will replace it."
+   },
+   {
+    "name": "ClearBinding",
+    "code": 131,
+    "pack": "",
+    "doc": "Clears a specific binding stored on the device."
+   },
+   {
+    "name": "ClearConfiguration",
+    "code": 132,
+    "pack": "",
+    "doc": "Clears a specific configuration stored on the device."
+   },
+   {
+    "name": "Clear",
+    "code": 133,
+    "pack": "",
+    "doc": "No args. Clears all configurations and bindings stored on the device."
+   }
+  ]
+ },
+ {
+  "dir": "hid-joystick",
+  "srv": "HID_JOYSTICK",
+  "id": 437330261,
+  "desc": "Controls a HID joystick.",
+  "regs": [
+   {
+    "name": "ButtonCount",
+    "code": 384,
+    "pack": "u8",
+    "access": "",
+    "unit": "",
+    "doc": "Constant uint8_t. Number of button report supported"
+   },
+   {
+    "name": "ButtonsAnalog",
+    "code": 385,
+    "pack": "u32",
+    "access": "",
+    "unit": "",
+    "doc": "Constant uint32_t. A bitset that indicates which button is analog."
+   },
+   {
+    "name": "AxisCount",
+    "code": 386,
+    "pack": "u8",
+    "access": "",
+    "unit": "",
+    "doc": "Constant uint8_t. Number of analog input supported"
+   }
+  ],
+  "events": [],
+  "cmds": [
+   {
+    "name": "SetButtons",
+    "code": 128,
+    "pack": "r: u0.8",
+    "doc": "Sets the up/down button state, one byte per button, supports analog buttons. For digital buttons, use `0` for released, `1` for pressed."
+   },
+   {
+    "name": "SetAxis",
+    "code": 129,
+    "pack": "r: i1.15",
+    "doc": "Sets the state of analog inputs."
+   }
+  ]
+ },
+ {
+  "dir": "hid-keyboard",
+  "srv": "HID_KEYBOARD",
+  "id": 414210922,
+  "desc": "MakeCode support for Jacdac HID Keyboard client",
+  "regs": [],
+  "events": [],
+  "cmds": [
+   {
+    "name": "Key",
+    "code": 128,
+    "pack": "r: u16 u8 u8",
+    "doc": "Presses a key or a sequence of keys down."
+   },
+   {
+    "name": "Clear",
+    "code": 129,
+    "pack": "",
+    "doc": "No args. Clears all pressed keys."
+   }
+  ]
+ },
+ {
+  "dir": "hid-mouse",
+  "srv": "HID_MOUSE",
+  "id": 411425820,
+  "desc": "MakeCode support for Jacdac HID Mouse client",
+  "regs": [],
+  "events": [
+   {
+    "name": "Up",
+    "code": 1,
+    "pack": "",
+    "doc": ""
+   },
+   {
+    "name": "Down",
+    "code": 2,
+    "pack": "",
+    "doc": ""
+   },
+   {
+    "name": "Click",
+    "code": 3,
+    "pack": "",
+    "doc": ""
+   },
+   {
+    "name": "DoubleClick",
+    "code": 4,
+    "pack": "",
+    "doc": ""
+   }
+  ],
+  "cmds": [
+   {
+    "name": "SetButton",
+    "code": 128,
+    "pack": "u16 u8",
+    "doc": "Sets the up/down state of one or more buttons. A `Click` is the same as `Down` followed by `Up` after 100ms. A `DoubleClick` is two clicks with `150ms` gap betw"
+   },
+   {
+    "name": "Move",
+    "code": 129,
+    "pack": "i16 i16 u16",
+    "doc": "Moves the mouse by the distance specified. If the time is positive, it specifies how long to make the move."
+   },
+   {
+    "name": "Wheel",
+    "code": 130,
+    "pack": "i16 u16",
+    "doc": "Turns the wheel up or down. Positive if scrolling up. If the time is positive, it specifies how long to make the move."
+   }
+  ]
+ },
+ {
+  "dir": "humidity",
+  "srv": "HUMIDITY",
+  "id": 382210232,
+  "desc": "A sensor measuring humidity of outside environment.",
+  "regs": [
+   {
+    "name": "Humidity",
+    "code": 257,
+    "pack": "u22.10",
+    "access": "Read-only",
+    "unit": "%",
+    "doc": "Read-only %RH u22.10 (uint32_t). The relative humidity in percentage of full water saturation."
+   },
+   {
+    "name": "HumidityError",
+    "code": 262,
+    "pack": "u22.10",
+    "access": "Read-only",
+    "unit": "%",
+    "doc": "Read-only %RH u22.10 (uint32_t). The real humidity is between `humidity - humidity_error` and `humidity + humidity_error`."
+   },
+   {
+    "name": "MinHumidity",
+    "code": 260,
+    "pack": "u22.10",
+    "access": "Constant",
+    "unit": "%",
+    "doc": "Constant %RH u22.10 (uint32_t). Lowest humidity that can be reported."
+   },
+   {
+    "name": "MaxHumidity",
+    "code": 261,
+    "pack": "u22.10",
+    "access": "Constant",
+    "unit": "%",
+    "doc": "Constant %RH u22.10 (uint32_t). Highest humidity that can be reported."
+   }
+  ],
+  "events": [],
+  "cmds": []
+ },
+ {
+  "dir": "i2c",
+  "srv": "I2C",
+  "id": 471386691,
+  "desc": "",
+  "regs": [
+   {
+    "name": "Ok",
+    "code": 384,
+    "pack": "u8",
+    "access": "Read-only",
+    "unit": "",
+    "doc": "Indicates whether the I2C is working."
+   }
+  ],
+  "events": [],
+  "cmds": [
+   {
+    "name": "Transaction",
+    "code": 128,
+    "pack": "u8 u8 b",
+    "doc": "`address` is 7-bit. `num_read` can be 0 if nothing needs to be read. The `write_buf` includes the register address if required (first one or two bytes)."
+   }
+  ]
+ },
+ {
+  "dir": "illuminance",
+  "srv": "ILLUMINANCE",
+  "id": 510577394,
+  "desc": "Detects the amount of light falling onto a given surface area.\n\nNote that this is different from *luminance*, the amount of light that passes through, emits from, or reflects off an object.",
+  "regs": [
+   {
+    "name": "Illuminance",
+    "code": 257,
+    "pack": "u22.10",
+    "access": "Read-only",
+    "unit": "lux",
+    "doc": "Read-only lux u22.10 (uint32_t). The amount of illuminance, as lumens per square metre."
+   },
+   {
+    "name": "IlluminanceError",
+    "code": 262,
+    "pack": "u22.10",
+    "access": "Read-only",
+    "unit": "lux",
+    "doc": "Read-only lux u22.10 (uint32_t). Error on the reported sensor value."
+   }
+  ],
+  "events": [],
+  "cmds": []
+ },
+ {
+  "dir": "indexed-screen",
+  "srv": "INDEXED_SCREEN",
+  "id": 385496805,
+  "desc": "",
+  "regs": [
+   {
+    "name": "Brightness",
+    "code": 1,
+    "pack": "u0.8",
+    "access": "Read-write",
+    "unit": "ratio",
+    "doc": "Read-write ratio u0.8 (uint8_t). Set backlight brightness. If set to `0` the display may go to sleep."
+   },
+   {
+    "name": "Palette",
+    "code": 128,
+    "pack": "b",
+    "access": "",
+    "unit": "",
+    "doc": "Read-write bytes. The current palette. The colors are `[r,g,b, padding]` 32bit color entries. The color entry repeats `1 << bits_per_pixel` times. This register may be write-only."
+   },
+   {
+    "name": "BitsPerPixel",
+    "code": 384,
+    "pack": "u8",
+    "access": "",
+    "unit": "",
+    "doc": "Constant bit uint8_t. Determines the number of palette entries. Typical values are 1 or 4."
+   },
+   {
+    "name": "Width",
+    "code": 385,
+    "pack": "u16",
+    "access": "",
+    "unit": "",
+    "doc": "Constant px uint16_t. Screen width in \"natural\" orientation."
+   },
+   {
+    "name": "Height",
+    "code": 386,
+    "pack": "u16",
+    "access": "",
+    "unit": "",
+    "doc": "Constant px uint16_t. Screen height in \"natural\" orientation."
+   },
+   {
+    "name": "WidthMajor",
+    "code": 129,
+    "pack": "u8",
+    "access": "Read-write",
+    "unit": "",
+    "doc": "If true, consecutive pixels in the \"width\" direction are sent next to each other (this is typical for graphics cards). If false, consecutive pixels in the \"height\" direction are sent next to each othe"
+   },
+   {
+    "name": "UpSampling",
+    "code": 130,
+    "pack": "u8",
+    "access": "Read-write",
+    "unit": "",
+    "doc": "Read-write px uint8_t. Every pixel sent over wire is represented by `up_sampling x up_sampling` square of physical pixels. Some displays may allow changing this (which will also result in changes to `"
+   },
+   {
+    "name": "Rotation",
+    "code": 131,
+    "pack": "u16",
+    "access": "",
+    "unit": "",
+    "doc": "Read-write ° uint16_t. Possible values are 0, 90, 180 and 270 only. Write to this register do not affect `width` and `height` registers, and may be ignored by some screens."
+   }
+  ],
+  "events": [],
+  "cmds": [
+   {
+    "name": "StartUpdate",
+    "code": 129,
+    "pack": "u16 u16 u16 u16",
+    "doc": "Sets the update window for subsequent `set_pixels` commands."
+   },
+   {
+    "name": "SetPixels",
+    "code": 131,
+    "pack": "b",
+    "doc": "Set pixels in current window, according to current palette. Each \"line\" of data is aligned to a byte."
+   }
+  ]
+ },
+ {
+  "dir": "infrastructure",
+  "srv": "INFRASTRUCTURE",
+  "id": 504728043,
+  "desc": "",
+  "regs": [],
+  "events": [],
+  "cmds": []
+ },
+ {
+  "dir": "iot-hub",
+  "srv": "IOT_HUB",
+  "id": 434976332,
+  "desc": "",
+  "regs": [
+   {
+    "name": "ConnectionStatus",
+    "code": 384,
+    "pack": "",
+    "access": "Read-only",
+    "unit": "",
+    "doc": "Returns `\"ok\"` when connected, and an error description otherwise."
+   },
+   {
+    "name": "ConnectionString",
+    "code": 128,
+    "pack": "",
+    "access": "Read-write",
+    "unit": "",
+    "doc": "Connection string typically looks something like `HostName=my-iot-hub.azure-devices.net;DeviceId=my-dev-007;SharedAccessKey=xyz+base64key`. You can get it in `Shared access policies -> iothubowner -> "
+   },
+   {
+    "name": "HubName",
+    "code": 385,
+    "pack": "",
+    "access": "Read-only",
+    "unit": "",
+    "doc": "Something like `my-iot-hub.azure-devices.net`; empty string when `connection_string` is not set."
+   },
+   {
+    "name": "DeviceId",
+    "code": 386,
+    "pack": "",
+    "access": "Read-only",
+    "unit": "",
+    "doc": "Something like `my-dev-007`; empty string when `connection_string` is not set."
+   }
+  ],
+  "events": [
+   {
+    "name": "Connected",
+    "code": 128,
+    "pack": "",
+    "doc": ""
+   },
+   {
+    "name": "ConnectionError",
+    "code": 129,
+    "pack": "",
+    "doc": ""
+   },
+   {
+    "name": "DeviceboundStr",
+    "code": 130,
+    "pack": "",
+    "doc": ""
+   }
+  ],
+  "cmds": [
+   {
+    "name": "Connect",
+    "code": 128,
+    "pack": "",
+    "doc": "No args. Try connecting using currently set `connection_string`. The service normally preiodically tries to connect automatically."
+   },
+   {
+    "name": "Disconnect",
+    "code": 129,
+    "pack": "",
+    "doc": "No args. Disconnect from current Hub if any. This disables auto-connect behavior, until a `connect` command is issued."
+   },
+   {
+    "name": "SendStringMsg",
+    "code": 130,
+    "pack": "",
+    "doc": "Sends a short message in string format (it's typically JSON-encoded). Multiple properties can be attached."
+   },
+   {
+    "name": "SendMsgExt",
+    "code": 131,
+    "pack": "",
+    "doc": "No args. Sends an arbitrary, possibly binary, message. The size is only limited by RAM on the module."
+   },
+   {
+    "name": "Subscribe",
+    "code": 132,
+    "pack": "",
+    "doc": "report SendMsgExt / / Argument: devicebound pipe (bytes). Subscribes for cloud to device messages, which will be sent over the specified pipe."
+   },
+   {
+    "name": "GetTwin",
+    "code": 133,
+    "pack": "",
+    "doc": "Ask for current device digital twin."
+   },
+   {
+    "name": "SubscribeTwin",
+    "code": 135,
+    "pack": "",
+    "doc": "Subscribe to updates to our twin."
+   },
+   {
+    "name": "PatchTwin",
+    "code": 134,
+    "pack": "",
+    "doc": "No args. Start twin update."
+   },
+   {
+    "name": "SubscribeMethod",
+    "code": 136,
+    "pack": "",
+    "doc": "report PatchTwin / / Argument: method_call pipe (bytes). Subscribe to direct method calls."
+   },
+   {
+    "name": "RespondToMethod",
+    "code": 137,
+    "pack": "",
+    "doc": "Respond to a direct method call (`request_id` comes from `subscribe_method` pipe)."
+   }
+  ]
+ },
+ {
+  "dir": "keyboard",
+  "srv": "KEYBOARD",
+  "id": 414210922,
+  "desc": "",
+  "regs": [],
+  "events": [],
+  "cmds": [
+   {
+    "name": "Key",
+    "code": 128,
+    "pack": "",
+    "doc": "Presses a key or a sequence of keys down."
+   },
+   {
+    "name": "Clear",
+    "code": 129,
+    "pack": "",
+    "doc": "No args. Clears all pressed keys."
+   }
+  ]
+ },
+ {
+  "dir": "keyboard-client",
+  "srv": "KEYBOARD_CLIENT",
+  "id": 289210942,
+  "desc": "",
+  "regs": [],
+  "events": [
+   {
+    "name": "Down",
+    "code": 1,
+    "pack": "u16",
+    "doc": ""
+   },
+   {
+    "name": "Hold",
+    "code": 129,
+    "pack": "u16",
+    "doc": ""
+   }
+  ],
+  "cmds": []
+ },
+ {
+  "dir": "led",
+  "srv": "LED",
+  "id": 369743088,
+  "desc": "A controller for 1 or more monochrome or RGB LEDs connected in parallel.",
+  "regs": [
+   {
+    "name": "Pixels",
+    "code": 2,
+    "pack": "b",
+    "access": "",
+    "unit": "",
+    "doc": "Read-write bytes. A buffer of 24bit RGB color entries for each LED, in R, G, B order. When writing, if the buffer is too short, the remaining pixels are set to `#000000`; If the buffer is too long, th"
+   },
+   {
+    "name": "Brightness",
+    "code": 1,
+    "pack": "u0.8",
+    "access": "Read-write",
+    "unit": "ratio",
+    "doc": "Read-write ratio u0.8 (uint8_t). Set the luminosity of the strip. At `0` the power to the strip is completely shut down."
+   },
+   {
+    "name": "ActualBrightness",
+    "code": 384,
+    "pack": "u0.8",
+    "access": "Read-only",
+    "unit": "ratio",
+    "doc": "Read-only ratio u0.8 (uint8_t). This is the luminosity actually applied to the strip. May be lower than `brightness` if power-limited by the `max_power` register. It will rise slowly (few seconds) bac"
+   },
+   {
+    "name": "NumPixels",
+    "code": 386,
+    "pack": "u16",
+    "access": "",
+    "unit": "",
+    "doc": "Constant # uint16_t. Specifies the number of pixels in the strip."
+   },
+   {
+    "name": "NumColumns",
+    "code": 387,
+    "pack": "u16",
+    "access": "",
+    "unit": "",
+    "doc": "Constant # uint16_t. If the LED pixel strip is a matrix, specifies the number of columns."
+   },
+   {
+    "name": "MaxPower",
+    "code": 7,
+    "pack": "u16",
+    "access": "Read-write",
+    "unit": "mA",
+    "doc": "Read-write mA uint16_t. Limit the power drawn by the light-strip (and controller)."
+   },
+   {
+    "name": "LedsPerPixel",
+    "code": 388,
+    "pack": "u16",
+    "access": "",
+    "unit": "",
+    "doc": "Constant # uint16_t. If known, specifies the number of LEDs in parallel on this device. The actual number of LEDs is `num_pixels leds_per_pixel`."
+   },
+   {
+    "name": "WaveLength",
+    "code": 389,
+    "pack": "u16",
+    "access": "",
+    "unit": "nm",
+    "doc": "Constant nm uint16_t. If monochrome LED, specifies the wave length of the LED. Register is missing for RGB LEDs."
+   },
+   {
+    "name": "LuminousIntensity",
+    "code": 390,
+    "pack": "u16",
+    "access": "",
+    "unit": "",
+    "doc": "Constant mcd uint16_t. The luminous intensity of all the LEDs, at full brightness, in micro candella."
+   },
+   {
+    "name": "Variant",
+    "code": 263,
+    "pack": "u8",
+    "access": "Constant",
+    "unit": "",
+    "doc": "Specifies the shape of the light strip."
+   }
+  ],
+  "events": [],
+  "cmds": []
+ },
+ {
+  "dir": "led-single",
+  "srv": "LED_SINGLE",
+  "id": 506480888,
+  "desc": "A controller for 1 or more monochrome or RGB LEDs connected in parallel.",
+  "regs": [
+   {
+    "name": "Color",
+    "code": 384,
+    "pack": "u8 u8 u8",
+    "access": "",
+    "unit": "",
+    "doc": "The current color of the LED."
+   },
+   {
+    "name": "MaxPower",
+    "code": 7,
+    "pack": "u16",
+    "access": "Read-write",
+    "unit": "mA",
+    "doc": "Read-write mA uint16_t. Limit the power drawn by the light-strip (and controller)."
+   },
+   {
+    "name": "LedCount",
+    "code": 387,
+    "pack": "u16",
+    "access": "",
+    "unit": "",
+    "doc": "Constant uint16_t. If known, specifies the number of LEDs in parallel on this device."
+   },
+   {
+    "name": "WaveLength",
+    "code": 385,
+    "pack": "u16",
+    "access": "",
+    "unit": "nm",
+    "doc": "Constant nm uint16_t. If monochrome LED, specifies the wave length of the LED."
+   },
+   {
+    "name": "LuminousIntensity",
+    "code": 386,
+    "pack": "u16",
+    "access": "",
+    "unit": "",
+    "doc": "Constant mcd uint16_t. The luminous intensity of the LED, at full value, in micro candella."
+   },
+   {
+    "name": "Variant",
+    "code": 263,
+    "pack": "u8",
+    "access": "Constant",
+    "unit": "",
+    "doc": "The physical type of LED."
+   }
+  ],
+  "events": [],
+  "cmds": [
+   {
+    "name": "Animate",
+    "code": 128,
+    "pack": "u8 u8 u8 u8",
+    "doc": "This has the same semantics as `set_status_light` in the control service."
+   }
+  ]
+ },
+ {
+  "dir": "led-strip",
+  "srv": "LED_STRIP",
+  "id": 309264608,
+  "desc": "MakeCode support for Jacdac LED pixel strips",
+  "regs": [
+   {
+    "name": "Brightness",
+    "code": 1,
+    "pack": "u0.8",
+    "access": "Read-write",
+    "unit": "ratio",
+    "doc": "Read-write ratio u0.8 (uint8_t). Set the luminosity of the strip. At `0` the power to the strip is completely shut down."
+   },
+   {
+    "name": "ActualBrightness",
+    "code": 384,
+    "pack": "u0.8",
+    "access": "Read-only",
+    "unit": "ratio",
+    "doc": "Read-only ratio u0.8 (uint8_t). This is the luminosity actually applied to the strip. May be lower than `brightness` if power-limited by the `max_power` register. It will rise slowly (few seconds) bac"
+   },
+   {
+    "name": "LightType",
+    "code": 128,
+    "pack": "u8",
+    "access": "Read-write",
+    "unit": "",
+    "doc": "Specifies the type of light strip connected to controller. Controllers which are sold with lights should default to the correct type and could not allow change."
+   },
+   {
+    "name": "NumPixels",
+    "code": 129,
+    "pack": "u16",
+    "access": "",
+    "unit": "",
+    "doc": "Read-write # uint16_t. Specifies the number of pixels in the strip. Controllers which are sold with lights should default to the correct length and could not allow change. Increasing length at runtime"
+   },
+   {
+    "name": "NumColumns",
+    "code": 131,
+    "pack": "u16",
+    "access": "",
+    "unit": "",
+    "doc": "Read-write # uint16_t. If the LED pixel strip is a matrix, specifies the number of columns. Otherwise, a square shape is assumed. Controllers which are sold with lights should default to the correct l"
+   },
+   {
+    "name": "MaxPower",
+    "code": 7,
+    "pack": "u16",
+    "access": "Read-write",
+    "unit": "mA",
+    "doc": "Read-write mA uint16_t. Limit the power drawn by the light-strip (and controller)."
+   },
+   {
+    "name": "MaxPixels",
+    "code": 385,
+    "pack": "u16",
+    "access": "",
+    "unit": "",
+    "doc": "Constant # uint16_t. The maximum supported number of pixels. All writes to `num_pixels` are clamped to `max_pixels`."
+   },
+   {
+    "name": "NumRepeats",
+    "code": 130,
+    "pack": "u16",
+    "access": "",
+    "unit": "",
+    "doc": "Read-write # uint16_t. How many times to repeat the program passed in `run` command. Should be set before the `run` command. Setting to `0` means to repeat forever."
+   },
+   {
+    "name": "Variant",
+    "code": 263,
+    "pack": "u8",
+    "access": "Constant",
+    "unit": "",
+    "doc": "Specifies the shape of the light strip."
+   }
+  ],
+  "events": [],
+  "cmds": [
+   {
+    "name": "Run",
+    "code": 129,
+    "pack": "b",
+    "doc": "Run the given light \"program\". See service description for details."
+   }
+  ]
+ },
+ {
+  "dir": "light-bulb",
+  "srv": "LIGHT_BULB",
+  "id": 480970060,
+  "desc": "A light bulb controller.",
+  "regs": [
+   {
+    "name": "Brightness",
+    "code": 1,
+    "pack": "u0.16",
+    "access": "Read-write",
+    "unit": "ratio",
+    "doc": "Read-write ratio u0.16 (uint16_t). Indicates the brightness of the light bulb. Zero means completely off and 0xffff means completely on. For non-dimmable lights, the value should be clamp to 0xffff fo"
+   },
+   {
+    "name": "Dimmable",
+    "code": 384,
+    "pack": "u8",
+    "access": "Constant",
+    "unit": "",
+    "doc": "Indicates if the light supports dimming."
+   }
+  ],
+  "events": [],
+  "cmds": []
+ },
+ {
+  "dir": "light-level",
+  "srv": "LIGHT_LEVEL",
+  "id": 400333340,
+  "desc": "A sensor that measures luminosity level.",
+  "regs": [
+   {
+    "name": "LightLevel",
+    "code": 257,
+    "pack": "u0.16",
+    "access": "Read-only",
+    "unit": "ratio",
+    "doc": "Read-only ratio u0.16 (uint16_t). Detect light level"
+   },
+   {
+    "name": "LightLevelError",
+    "code": 262,
+    "pack": "u0.16",
+    "access": "Read-only",
+    "unit": "ratio",
+    "doc": "Read-only ratio u0.16 (uint16_t). Absolute estimated error of the reading value"
+   },
+   {
+    "name": "Variant",
+    "code": 263,
+    "pack": "u8",
+    "access": "Constant",
+    "unit": "",
+    "doc": "The type of physical sensor."
+   }
+  ],
+  "events": [],
+  "cmds": []
+ },
+ {
+  "dir": "logger",
+  "srv": "LOGGER",
+  "id": 316415946,
+  "desc": "",
+  "regs": [
+   {
+    "name": "MinPriority",
+    "code": 128,
+    "pack": "u8",
+    "access": "Read-write",
+    "unit": "",
+    "doc": "Messages with level lower than this won't be emitted. The default setting may vary. Loggers should revert this to their default setting if the register has not been updated in 3000ms, and also keep th"
+   }
+  ],
+  "events": [],
+  "cmds": [
+   {
+    "name": "Debug",
+    "code": 128,
+    "pack": "s",
+    "doc": "Report a message."
+   },
+   {
+    "name": "Log",
+    "code": 129,
+    "pack": "s",
+    "doc": "Report a message."
+   },
+   {
+    "name": "Warn",
+    "code": 130,
+    "pack": "s",
+    "doc": "Report a message."
+   },
+   {
+    "name": "Error",
+    "code": 131,
+    "pack": "s",
+    "doc": "Report a message."
+   }
+  ]
+ },
+ {
+  "dir": "magnetic-field-level",
+  "srv": "MAGNETIC_FIELD_LEVEL",
+  "id": 318642191,
+  "desc": "A sensor that measures strength and polarity of magnetic field.",
+  "regs": [
+   {
+    "name": "Strength",
+    "code": 257,
+    "pack": "i1.15",
+    "access": "Read-only",
+    "unit": "ratio",
+    "doc": "Read-only ratio i1.15 (int16_t). Indicates the strength of magnetic field between -1 and 1. When no magnet is present the value should be around 0. For analog sensors, when the north pole of the magne"
+   },
+   {
+    "name": "Detected",
+    "code": 385,
+    "pack": "u8",
+    "access": "Read-only",
+    "unit": "",
+    "doc": "Determines if the magnetic field is present. If the event `active` is observed, `detected` is true; if `inactive` is observed, `detected` is false."
+   },
+   {
+    "name": "Variant",
+    "code": 263,
+    "pack": "u8",
+    "access": "Constant",
+    "unit": "",
+    "doc": "Determines which magnetic poles the sensor can detected, and whether or not it can measure their strength or just presence."
+   }
+  ],
+  "events": [
+   {
+    "name": "Active",
+    "code": 1,
+    "pack": "",
+    "doc": ""
+   },
+   {
+    "name": "Inactive",
+    "code": 2,
+    "pack": "",
+    "doc": ""
+   }
+  ],
+  "cmds": []
+ },
+ {
+  "dir": "magnetometer",
+  "srv": "MAGNETOMETER",
+  "id": 318935176,
+  "desc": "A 3-axis magnetometer.",
+  "regs": [
+   {
+    "name": "Forces",
+    "code": 257,
+    "pack": "i32 i32 i32",
+    "access": "",
+    "unit": "",
+    "doc": "Indicates the current magnetic field on magnetometer. For reference: `1 mgauss` is `100 nT` (and `1 gauss` is `100 000 nT`)."
+   },
+   {
+    "name": "ForcesError",
+    "code": 262,
+    "pack": "i32",
+    "access": "",
+    "unit": "",
+    "doc": "Read-only nT int32_t. Absolute estimated error on the readings."
+   }
+  ],
+  "events": [],
+  "cmds": [
+   {
+    "name": "Calibrate",
+    "code": 2,
+    "pack": "",
+    "doc": "No args. Forces a calibration sequence where the user/device might have to rotate to be calibrated."
+   }
+  ]
+ },
+ {
+  "dir": "matrix-keypad",
+  "srv": "MATRIX_KEYPAD",
+  "id": 319172040,
+  "desc": "",
+  "regs": [
+   {
+    "name": "Pressed",
+    "code": 257,
+    "pack": "r: u8",
+    "access": "",
+    "unit": "",
+    "doc": "Read-only. The coordinate of the button currently pressed. Keys are zero-indexed from left to right, top to bottom: ``row = index / columns``, ``column = index % columns``."
+   },
+   {
+    "name": "Rows",
+    "code": 384,
+    "pack": "u8",
+    "access": "",
+    "unit": "",
+    "doc": "Constant # uint8_t. Number of rows in the matrix"
+   },
+   {
+    "name": "Columns",
+    "code": 385,
+    "pack": "u8",
+    "access": "",
+    "unit": "",
+    "doc": "Constant # uint8_t. Number of columns in the matrix"
+   },
+   {
+    "name": "Labels",
+    "code": 386,
+    "pack": "r: z",
+    "access": "",
+    "unit": "",
+    "doc": "Constant. The characters printed on the keys if any, in indexing sequence."
+   },
+   {
+    "name": "Variant",
+    "code": 263,
+    "pack": "u8",
+    "access": "Constant",
+    "unit": "",
+    "doc": "The type of physical keypad. If the variant is ``ElastomerLEDPixel`` and the next service on the device is a ``LEDPixel`` service, it is considered as the service controlling the LED pixel on the keyp"
+   }
+  ],
+  "events": [
+   {
+    "name": "Down",
+    "code": 1,
+    "pack": "u8",
+    "doc": ""
+   },
+   {
+    "name": "Up",
+    "code": 2,
+    "pack": "u8",
+    "doc": ""
+   },
+   {
+    "name": "Click",
+    "code": 128,
+    "pack": "u8",
+    "doc": ""
+   },
+   {
+    "name": "LongClick",
+    "code": 129,
+    "pack": "u8",
+    "doc": ""
+   }
+  ],
+  "cmds": []
+ },
+ {
+  "dir": "microphone",
+  "srv": "MICROPHONE",
+  "id": 289254534,
+  "desc": "",
+  "regs": [
+   {
+    "name": "SamplingPeriod",
+    "code": 128,
+    "pack": "u32",
+    "access": "",
+    "unit": "",
+    "doc": "Read-write μs uint32_t. Get or set microphone sampling period. Sampling rate is `1_000_000 / sampling_period Hz`."
+   }
+  ],
+  "events": [],
+  "cmds": [
+   {
+    "name": "Sample",
+    "code": 129,
+    "pack": "b[12] u32",
+    "doc": "The samples will be streamed back over the `samples` pipe. If `num_samples` is `0`, streaming will only stop when the pipe is closed. Otherwise the specified nu"
+   }
+  ]
+ },
+ {
+  "dir": "midi-output",
+  "srv": "MIDI_OUTPUT",
+  "id": 444894423,
+  "desc": "",
+  "regs": [
+   {
+    "name": "Enabled",
+    "code": 1,
+    "pack": "u8",
+    "access": "Read-write",
+    "unit": "",
+    "doc": "Opens or closes the port to the MIDI device"
+   }
+  ],
+  "events": [],
+  "cmds": [
+   {
+    "name": "Clear",
+    "code": 128,
+    "pack": "",
+    "doc": "No args. Clears any pending send data that has not yet been sent from the MIDIOutput's queue."
+   },
+   {
+    "name": "Send",
+    "code": 129,
+    "pack": "b",
+    "doc": "Enqueues the message to be sent to the corresponding MIDI port"
+   }
+  ]
+ },
+ {
+  "dir": "model-runner",
+  "srv": "MODEL_RUNNER",
+  "id": 336566904,
+  "desc": "MakeCode support for Jacdac Model runner service",
+  "regs": [
+   {
+    "name": "AutoInvokeEvery",
+    "code": 128,
+    "pack": "u16",
+    "access": "",
+    "unit": "",
+    "doc": "Read-write uint16_t. When register contains `N > 0`, run the model automatically every time new `N` samples are collected. Model may be run less often if it takes longer to run than `N sampling_interv"
+   },
+   {
+    "name": "Outputs",
+    "code": 257,
+    "pack": "r: f32",
+    "access": "",
+    "unit": "",
+    "doc": "Read-only. Results of last model invocation as `float32` array."
+   },
+   {
+    "name": "InputShape",
+    "code": 384,
+    "pack": "r: u16",
+    "access": "",
+    "unit": "",
+    "doc": "Read-only. The shape of the input tensor."
+   },
+   {
+    "name": "OutputShape",
+    "code": 385,
+    "pack": "r: u16",
+    "access": "",
+    "unit": "",
+    "doc": "Read-only. The shape of the output tensor."
+   },
+   {
+    "name": "LastRunTime",
+    "code": 386,
+    "pack": "u32",
+    "access": "",
+    "unit": "",
+    "doc": "Read-only μs uint32_t. The time consumed in last model execution."
+   },
+   {
+    "name": "AllocatedArenaSize",
+    "code": 387,
+    "pack": "u32",
+    "access": "",
+    "unit": "",
+    "doc": "Read-only B uint32_t. Number of RAM bytes allocated for model execution."
+   },
+   {
+    "name": "ModelSize",
+    "code": 388,
+    "pack": "u32",
+    "access": "",
+    "unit": "",
+    "doc": "Read-only B uint32_t. The size of the model in bytes."
+   },
+   {
+    "name": "LastError",
+    "code": 389,
+    "pack": "s",
+    "access": "Read-only",
+    "unit": "",
+    "doc": "Textual description of last error when running or loading model (if any)."
+   },
+   {
+    "name": "Format",
+    "code": 390,
+    "pack": "u32",
+    "access": "Constant",
+    "unit": "",
+    "doc": "The type of ML models supported by this service. `TFLite` is flatbuffer `.tflite` file. `ML4F` is compiled machine code model for Cortex-M4F. The format is typically present as first or second little "
+   },
+   {
+    "name": "FormatVersion",
+    "code": 391,
+    "pack": "u32",
+    "access": "",
+    "unit": "",
+    "doc": "Constant uint32_t. A version number for the format."
+   },
+   {
+    "name": "Parallel",
+    "code": 392,
+    "pack": "u8",
+    "access": "Constant",
+    "unit": "",
+    "doc": "If present and true this service can run models independently of other instances of this service on the device."
+   }
+  ],
+  "events": [],
+  "cmds": [
+   {
+    "name": "SetModel",
+    "code": 128,
+    "pack": "u32",
+    "doc": "Open pipe for streaming in the model. The size of the model has to be declared upfront. The model is streamed over regular pipe data packets. The format support"
+   },
+   {
+    "name": "Predict",
+    "code": 129,
+    "pack": "b[12]",
+    "doc": "report SetModel / / Argument: outputs pipe (bytes). Open channel that can be used to manually invoke the model. When enough data is sent over the `inputs` pipe,"
+   }
+  ]
+ },
+ {
+  "dir": "motion",
+  "srv": "MOTION",
+  "id": 293185353,
+  "desc": "A sensor, typically PIR, that detects object motion within a certain range",
+  "regs": [
+   {
+    "name": "Moving",
+    "code": 257,
+    "pack": "u8",
+    "access": "Read-only",
+    "unit": "",
+    "doc": "Reports is movement is currently detected by the sensor."
+   },
+   {
+    "name": "MaxDistance",
+    "code": 384,
+    "pack": "u16.16",
+    "access": "Constant",
+    "unit": "m",
+    "doc": "Constant m u16.16 (uint32_t). Maximum distance where objects can be detected."
+   },
+   {
+    "name": "Angle",
+    "code": 385,
+    "pack": "u16",
+    "access": "",
+    "unit": "",
+    "doc": "Constant ° uint16_t. Opening of the field of view"
+   },
+   {
+    "name": "Variant",
+    "code": 263,
+    "pack": "u8",
+    "access": "Constant",
+    "unit": "",
+    "doc": "Type of physical sensor"
+   }
+  ],
+  "events": [
+   {
+    "name": "Movement",
+    "code": 1,
+    "pack": "",
+    "doc": ""
+   }
+  ],
+  "cmds": []
+ },
+ {
+  "dir": "motor",
+  "srv": "MOTOR",
+  "id": 385895640,
+  "desc": "MakeCode support for Jacdac Motor service",
+  "regs": [
+   {
+    "name": "Speed",
+    "code": 2,
+    "pack": "i1.15",
+    "access": "Read-write",
+    "unit": "ratio",
+    "doc": "Read-write ratio i1.15 (int16_t). Relative speed of the motor. Use positive/negative values to run the motor forwards and backwards. Positive is recommended to be clockwise rotation and negative count"
+   },
+   {
+    "name": "Enabled",
+    "code": 1,
+    "pack": "u8",
+    "access": "Read-write",
+    "unit": "",
+    "doc": "Turn the power to the motor on/off."
+   },
+   {
+    "name": "LoadTorque",
+    "code": 384,
+    "pack": "u16.16",
+    "access": "Constant",
+    "unit": "kg",
+    "doc": "Constant kg/cm u16.16 (uint32_t). Torque required to produce the rated power of an electrical motor at load speed."
+   },
+   {
+    "name": "LoadRotationSpeed",
+    "code": 385,
+    "pack": "u16.16",
+    "access": "Constant",
+    "unit": "rpm",
+    "doc": "Constant rpm u16.16 (uint32_t). Revolutions per minute of the motor under full load."
+   },
+   {
+    "name": "Reversible",
+    "code": 386,
+    "pack": "u8",
+    "access": "Constant",
+    "unit": "",
+    "doc": "Indicates if the motor can run backwards."
+   }
+  ],
+  "events": [],
+  "cmds": []
+ },
+ {
+  "dir": "mouse",
+  "srv": "MOUSE",
+  "id": 411425820,
+  "desc": "",
+  "regs": [],
+  "events": [
+   {
+    "name": "Up",
+    "code": 1,
+    "pack": "",
+    "doc": ""
+   },
+   {
+    "name": "Down",
+    "code": 2,
+    "pack": "",
+    "doc": ""
+   },
+   {
+    "name": "Click",
+    "code": 3,
+    "pack": "",
+    "doc": ""
+   },
+   {
+    "name": "DoubleClick",
+    "code": 4,
+    "pack": "",
+    "doc": ""
+   }
+  ],
+  "cmds": [
+   {
+    "name": "SetButton",
+    "code": 128,
+    "pack": "",
+    "doc": "Sets the up/down state of one or more buttons. A ``Click`` is the same as ``Down`` followed by ``Up`` after 100ms. A ``DoubleClick`` is two clicks with ``150ms`"
+   },
+   {
+    "name": "Move",
+    "code": 129,
+    "pack": "",
+    "doc": "Moves the mouse by the distance specified. If the time is positive, it specifies how long to make the move."
+   },
+   {
+    "name": "Wheel",
+    "code": 130,
+    "pack": "",
+    "doc": "Turns the wheel up or down. Positive if scrolling up. If the time is positive, it specifies how long to make the move."
+   }
+  ]
+ },
+ {
+  "dir": "multitouch",
+  "srv": "MULTITOUCH",
+  "id": 487664309,
+  "desc": "MakeCode support for Jacdac Multi Touch service",
+  "regs": [
+   {
+    "name": "Capacity",
+    "code": 257,
+    "pack": "r: i16",
+    "access": "Read-only",
+    "unit": "",
+    "doc": "Read-only. Capacitance of channels. The capacitance is continuously calibrated, and a value of `0` indicates no touch, wheres a value of around `100` or more indicates touch. It's best to ignore this "
+   }
+  ],
+  "events": [
+   {
+    "name": "Touch",
+    "code": 1,
+    "pack": "u8",
+    "doc": ""
+   },
+   {
+    "name": "Release",
+    "code": 2,
+    "pack": "u8",
+    "doc": ""
+   },
+   {
+    "name": "Tap",
+    "code": 128,
+    "pack": "u8",
+    "doc": ""
+   },
+   {
+    "name": "LongPress",
+    "code": 129,
+    "pack": "u8",
+    "doc": ""
+   },
+   {
+    "name": "SwipePos",
+    "code": 144,
+    "pack": "u16 u8 u8",
+    "doc": ""
+   },
+   {
+    "name": "SwipeNeg",
+    "code": 145,
+    "pack": "u16 u8 u8",
+    "doc": ""
+   }
+  ],
+  "cmds": []
+ },
+ {
+  "dir": "pccontroller",
+  "srv": "PCCONTROLLER",
+  "id": 289212807,
+  "desc": "Send various events to PC, including opening a URL, start an app, sending text, etc.",
+  "regs": [],
+  "events": [],
+  "cmds": [
+   {
+    "name": "OpenUrl",
+    "code": 128,
+    "pack": "s",
+    "doc": "Open a URL in the default browser."
+   },
+   {
+    "name": "StartApp",
+    "code": 129,
+    "pack": "s",
+    "doc": "Start an app."
+   },
+   {
+    "name": "SendText",
+    "code": 130,
+    "pack": "s",
+    "doc": "Send text to the active window."
+   },
+   {
+    "name": "RunScript",
+    "code": 131,
+    "pack": "s",
+    "doc": "Run a script."
+   }
+  ]
+ },
+ {
+  "dir": "pcmonitor",
+  "srv": "PCMONITOR",
+  "id": 409107221,
+  "desc": "Measures PC monitor.",
+  "regs": [
+   {
+    "name": "CpuUsage",
+    "code": 400,
+    "pack": "u8",
+    "access": "",
+    "unit": "",
+    "doc": "Read-only % uint8_t. CPU usage in percent."
+   },
+   {
+    "name": "CpuTemperature",
+    "code": 401,
+    "pack": "u8",
+    "access": "",
+    "unit": "°C",
+    "doc": "Read-only °C uint8_t. CPU temperature in Celsius."
+   },
+   {
+    "name": "RamUsage",
+    "code": 402,
+    "pack": "u8",
+    "access": "",
+    "unit": "",
+    "doc": "Read-only % uint8_t. RAM usage in percent."
+   },
+   {
+    "name": "GpuInformation",
+    "code": 403,
+    "pack": "u8 u8",
+    "access": "",
+    "unit": "",
+    "doc": "GPU info."
+   },
+   {
+    "name": "NetworkInformation",
+    "code": 405,
+    "pack": "u16 u16",
+    "access": "",
+    "unit": "",
+    "doc": "Network transmit/receive speed in Kbytes per second."
+   }
+  ],
+  "events": [],
+  "cmds": []
+ },
+ {
+  "dir": "planar-position",
+  "srv": "PLANAR_POSITION",
+  "id": 499351381,
+  "desc": "A sensor that repors 2D position, typically an optical mouse tracking sensor.\n\nThe sensor starts at an arbitrary origin (0,0) and reports the distance from that origin.\n\nThe `streaming_interval` is respected when the position is changing. When the position is not changing, the streaming interval may be throttled to `500ms`.",
+  "regs": [
+   {
+    "name": "Position",
+    "code": 257,
+    "pack": "i22.10 i22.10",
+    "access": "",
+    "unit": "",
+    "doc": "The current position of the sensor."
+   },
+   {
+    "name": "Variant",
+    "code": 263,
+    "pack": "u8",
+    "access": "Constant",
+    "unit": "",
+    "doc": "Specifies the type of physical sensor."
+   }
+  ],
+  "events": [],
+  "cmds": []
+ },
+ {
+  "dir": "potentiometer",
+  "srv": "POTENTIOMETER",
+  "id": 522667846,
+  "desc": "Jacdac potentiometer service",
+  "regs": [
+   {
+    "name": "Position",
+    "code": 257,
+    "pack": "u0.16",
+    "access": "Read-only",
+    "unit": "ratio",
+    "doc": "Read-only ratio u0.16 (uint16_t). The relative position of the slider."
+   },
+   {
+    "name": "Variant",
+    "code": 263,
+    "pack": "u8",
+    "access": "Constant",
+    "unit": "",
+    "doc": "Specifies the physical layout of the potentiometer."
+   }
+  ],
+  "events": [],
+  "cmds": []
+ },
+ {
+  "dir": "power",
+  "srv": "POWER",
+  "id": 530893146,
+  "desc": "",
+  "regs": [
+   {
+    "name": "Allowed",
+    "code": 1,
+    "pack": "u8",
+    "access": "Read-write",
+    "unit": "",
+    "doc": "Can be used to completely disable the service. When allowed, the service may still not be providing power, see `power_status` for the actual current state."
+   },
+   {
+    "name": "MaxPower",
+    "code": 7,
+    "pack": "u16",
+    "access": "",
+    "unit": "mA",
+    "doc": "Read-write mA uint16_t. Limit the power provided by the service. The actual maximum limit will depend on hardware. This field may be read-only in some implementations - you should read it back after s"
+   },
+   {
+    "name": "PowerStatus",
+    "code": 385,
+    "pack": "u8",
+    "access": "Read-only",
+    "unit": "",
+    "doc": "Indicates whether the power provider is currently providing power (`Powering` state), and if not, why not. `Overprovision` means there was another power provider, and we stopped not to overprovision t"
+   },
+   {
+    "name": "CurrentDraw",
+    "code": 257,
+    "pack": "u16",
+    "access": "",
+    "unit": "mA",
+    "doc": "Read-only mA uint16_t. Present current draw from the bus."
+   },
+   {
+    "name": "BatteryVoltage",
+    "code": 384,
+    "pack": "u16",
+    "access": "",
+    "unit": "",
+    "doc": "Read-only mV uint16_t. Voltage on input."
+   },
+   {
+    "name": "BatteryCharge",
+    "code": 386,
+    "pack": "u0.16",
+    "access": "Read-only",
+    "unit": "ratio",
+    "doc": "Read-only ratio u0.16 (uint16_t). Fraction of charge in the battery."
+   },
+   {
+    "name": "BatteryCapacity",
+    "code": 387,
+    "pack": "u32",
+    "access": "",
+    "unit": "mWh",
+    "doc": "Constant mWh uint32_t. Energy that can be delivered to the bus when battery is fully charged. This excludes conversion overheads if any."
+   },
+   {
+    "name": "KeepOnPulseDuration",
+    "code": 128,
+    "pack": "u16",
+    "access": "",
+    "unit": "ms",
+    "doc": "Read-write ms uint16_t. Many USB power packs need current to be drawn from time to time to prevent shutdown. This regulates how often and for how long such current is drawn. Typically a 1/8W 22 ohm re"
+   },
+   {
+    "name": "KeepOnPulsePeriod",
+    "code": 129,
+    "pack": "u16",
+    "access": "",
+    "unit": "ms",
+    "doc": "Read-write ms uint16_t. Many USB power packs need current to be drawn from time to time to prevent shutdown. This regulates how often and for how long such current is drawn. Typically a 1/8W 22 ohm re"
+   }
+  ],
+  "events": [
+   {
+    "name": "PowerStatusChanged",
+    "code": 3,
+    "pack": "u8",
+    "doc": ""
+   }
+  ],
+  "cmds": [
+   {
+    "name": "Shutdown",
+    "code": 128,
+    "pack": "",
+    "doc": "No args. Sent by the power service periodically, as broadcast."
+   }
+  ]
+ },
+ {
+  "dir": "power-supply",
+  "srv": "POWER_SUPPLY",
+  "id": 524302175,
+  "desc": "",
+  "regs": [
+   {
+    "name": "Enabled",
+    "code": 1,
+    "pack": "u8",
+    "access": "Read-write",
+    "unit": "",
+    "doc": "Turns the power supply on with `true`, off with `false`."
+   },
+   {
+    "name": "OutputVoltage",
+    "code": 2,
+    "pack": "f64",
+    "access": "Read-write",
+    "unit": "V",
+    "doc": "The current output voltage of the power supply. Values provided must be in the range `minimum_voltage` to `maximum_voltage`"
+   },
+   {
+    "name": "MinimumVoltage",
+    "code": 272,
+    "pack": "f64",
+    "access": "Constant",
+    "unit": "V",
+    "doc": "The minimum output voltage of the power supply. For fixed power supplies, `minimum_voltage` should be equal to `maximum_voltage`."
+   },
+   {
+    "name": "MaximumVoltage",
+    "code": 273,
+    "pack": "f64",
+    "access": "Constant",
+    "unit": "V",
+    "doc": "The maximum output voltage of the power supply. For fixed power supplies, `minimum_voltage` should be equal to `maximum_voltage`."
+   }
+  ],
+  "events": [],
+  "cmds": []
+ },
+ {
+  "dir": "pressure-button",
+  "srv": "PRESSURE_BUTTON",
+  "id": 672612547,
+  "desc": "",
+  "regs": [
+   {
+    "name": "Threshold",
+    "code": 6,
+    "pack": "u0.16",
+    "access": "Read-write",
+    "unit": "ratio",
+    "doc": "Read-write ratio u0.16 (uint16_t). Indicates the threshold for ``up`` events."
+   }
+  ],
+  "events": [],
+  "cmds": []
+ },
+ {
+  "dir": "proto-test",
+  "srv": "PROTO_TEST",
+  "id": 382158442,
+  "desc": "",
+  "regs": [
+   {
+    "name": "RwBool",
+    "code": 129,
+    "pack": "u8",
+    "access": "Read-write",
+    "unit": "",
+    "doc": "A read write bool register."
+   },
+   {
+    "name": "RoBool",
+    "code": 385,
+    "pack": "u8",
+    "access": "Read-only",
+    "unit": "",
+    "doc": "A read only bool register. Mirrors rw_bool."
+   },
+   {
+    "name": "RwU32",
+    "code": 130,
+    "pack": "u32",
+    "access": "",
+    "unit": "",
+    "doc": "Read-write uint32_t. A read write u32 register."
+   },
+   {
+    "name": "RoU32",
+    "code": 386,
+    "pack": "u32",
+    "access": "",
+    "unit": "",
+    "doc": "Read-only uint32_t. A read only u32 register.. Mirrors rw_u32."
+   },
+   {
+    "name": "RwI32",
+    "code": 131,
+    "pack": "i32",
+    "access": "",
+    "unit": "",
+    "doc": "Read-write int32_t. A read write i32 register."
+   },
+   {
+    "name": "RoI32",
+    "code": 387,
+    "pack": "i32",
+    "access": "",
+    "unit": "",
+    "doc": "Read-only int32_t. A read only i32 register.. Mirrors rw_i32."
+   },
+   {
+    "name": "RwString",
+    "code": 132,
+    "pack": "s",
+    "access": "Read-write",
+    "unit": "",
+    "doc": "A read write string register."
+   },
+   {
+    "name": "RoString",
+    "code": 388,
+    "pack": "s",
+    "access": "Read-only",
+    "unit": "",
+    "doc": "A read only string register. Mirrors rw_string."
+   },
+   {
+    "name": "RwBytes",
+    "code": 133,
+    "pack": "b",
+    "access": "",
+    "unit": "",
+    "doc": "Read-write bytes. A read write string register."
+   },
+   {
+    "name": "RoBytes",
+    "code": 389,
+    "pack": "b",
+    "access": "",
+    "unit": "",
+    "doc": "Read-only bytes. A read only string register. Mirrors ro_bytes."
+   },
+   {
+    "name": "RwI8U8U16I32",
+    "code": 134,
+    "pack": "i8 u8 u16 i32",
+    "access": "",
+    "unit": "",
+    "doc": "A read write i8, u8, u16, i32 register."
+   },
+   {
+    "name": "RoI8U8U16I32",
+    "code": 390,
+    "pack": "i8 u8 u16 i32",
+    "access": "",
+    "unit": "",
+    "doc": "A read only i8, u8, u16, i32 register.. Mirrors rw_i8_u8_u16_i32."
+   },
+   {
+    "name": "RwU8String",
+    "code": 135,
+    "pack": "u8 s",
+    "access": "",
+    "unit": "",
+    "doc": "A read write u8, string register."
+   },
+   {
+    "name": "RoU8String",
+    "code": 391,
+    "pack": "u8 s",
+    "access": "",
+    "unit": "",
+    "doc": "A read only u8, string register.. Mirrors rw_u8_string."
+   }
+  ],
+  "events": [
+   {
+    "name": "EBool",
+    "code": 129,
+    "pack": "u8",
+    "doc": ""
+   },
+   {
+    "name": "EU32",
+    "code": 130,
+    "pack": "u32",
+    "doc": ""
+   },
+   {
+    "name": "EI32",
+    "code": 131,
+    "pack": "i32",
+    "doc": ""
+   },
+   {
+    "name": "EString",
+    "code": 132,
+    "pack": "s",
+    "doc": ""
+   },
+   {
+    "name": "EBytes",
+    "code": 133,
+    "pack": "b",
+    "doc": ""
+   },
+   {
+    "name": "EI8U8U16I32",
+    "code": 134,
+    "pack": "i8 u8 u16 i32",
+    "doc": ""
+   },
+   {
+    "name": "EU8String",
+    "code": 135,
+    "pack": "u8 s",
+    "doc": ""
+   }
+  ],
+  "cmds": [
+   {
+    "name": "CBool",
+    "code": 129,
+    "pack": "u8",
+    "doc": "A command to set rw_bool."
+   },
+   {
+    "name": "CU32",
+    "code": 130,
+    "pack": "u32",
+    "doc": "A command to set rw_u32."
+   },
+   {
+    "name": "CI32",
+    "code": 131,
+    "pack": "i32",
+    "doc": "A command to set rw_i32."
+   },
+   {
+    "name": "CString",
+    "code": 132,
+    "pack": "s",
+    "doc": "A command to set rw_string."
+   },
+   {
+    "name": "CBytes",
+    "code": 133,
+    "pack": "b",
+    "doc": "A command to set rw_string."
+   },
+   {
+    "name": "CI8U8U16I32",
+    "code": 134,
+    "pack": "i8 u8 u16 i32",
+    "doc": "A command to set rw_bytes."
+   },
+   {
+    "name": "CU8String",
+    "code": 135,
+    "pack": "u8 s",
+    "doc": "A command to set rw_u8_string."
+   },
+   {
+    "name": "CReportPipe",
+    "code": 144,
+    "pack": "b[12]",
+    "doc": "A command to read the content of rw_bytes, byte per byte, as a pipe."
+   }
+  ]
+ },
+ {
+  "dir": "proxy",
+  "srv": "PROXY",
+  "id": 384932169,
+  "desc": "",
+  "regs": [],
+  "events": [],
+  "cmds": []
+ },
+ {
+  "dir": "pulse-oximeter",
+  "srv": "PULSE_OXIMETER",
+  "id": 280710838,
+  "desc": "A sensor approximating the oxygen level. \n\n**Jacdac is not suitable for medical devices and should NOT be used in any kind of device to diagnose or treat any medical conditions.**",
+  "regs": [
+   {
+    "name": "Oxygen",
+    "code": 257,
+    "pack": "u8.8",
+    "access": "Read-only",
+    "unit": "",
+    "doc": "Read-only % u8.8 (uint16_t). The estimated oxygen level in blood."
+   },
+   {
+    "name": "OxygenError",
+    "code": 262,
+    "pack": "u8.8",
+    "access": "Read-only",
+    "unit": "",
+    "doc": "Read-only % u8.8 (uint16_t). The estimated error on the reported sensor data."
+   }
+  ],
+  "events": [],
+  "cmds": []
+ },
+ {
+  "dir": "rain-gauge",
+  "srv": "RAIN_GAUGE",
+  "id": 326323349,
+  "desc": "Measures the amount of liquid precipitation over an area in a predefined period of time.",
+  "regs": [
+   {
+    "name": "Precipitation",
+    "code": 257,
+    "pack": "u16.16",
+    "access": "Read-only",
+    "unit": "mm",
+    "doc": "Read-only mm u16.16 (uint32_t). Total precipitation recorded so far."
+   },
+   {
+    "name": "PrecipitationPrecision",
+    "code": 264,
+    "pack": "u16.16",
+    "access": "Constant",
+    "unit": "mm",
+    "doc": "Constant mm u16.16 (uint32_t). Typically the amount of rain needed for tipping the bucket."
+   }
+  ],
+  "events": [],
+  "cmds": []
+ },
+ {
+  "dir": "real-time-clock",
+  "srv": "REAL_TIME_CLOCK",
+  "id": 445323816,
+  "desc": "Real time clock to support collecting data with precise time stamps.",
+  "regs": [
+   {
+    "name": "LocalTime",
+    "code": 257,
+    "pack": "u16 u8 u8 u8 u8 u8 u8",
+    "access": "",
+    "unit": "",
+    "doc": "Current time in 24h representation. Default streaming period is 1 second."
+   },
+   {
+    "name": "Drift",
+    "code": 384,
+    "pack": "u16.16",
+    "access": "Read-only",
+    "unit": "s",
+    "doc": "Read-only s u16.16 (uint32_t). Time drift since the last call to the `set_time` command."
+   },
+   {
+    "name": "Precision",
+    "code": 385,
+    "pack": "u16.16",
+    "access": "Constant",
+    "unit": "ppm",
+    "doc": "Constant ppm u16.16 (uint32_t). Error on the clock, in parts per million of seconds."
+   },
+   {
+    "name": "Variant",
+    "code": 263,
+    "pack": "u8",
+    "access": "Constant",
+    "unit": "",
+    "doc": "The type of physical clock used by the sensor."
+   }
+  ],
+  "events": [],
+  "cmds": [
+   {
+    "name": "SetTime",
+    "code": 128,
+    "pack": "u16 u8 u8 u8 u8 u8 u8",
+    "doc": "Sets the current time and resets the error."
+   }
+  ]
+ },
+ {
+  "dir": "reflected-light",
+  "srv": "REFLECTED_LIGHT",
+  "id": 309087410,
+  "desc": "A sensor that detects light and dark surfaces, commonly used for line following robots.",
+  "regs": [
+   {
+    "name": "Brightness",
+    "code": 257,
+    "pack": "u0.16",
+    "access": "Read-only",
+    "unit": "ratio",
+    "doc": "Read-only ratio u0.16 (uint16_t). Reports the reflected brightness. It may be a digital value or, for some sensor, analog value."
+   },
+   {
+    "name": "Variant",
+    "code": 263,
+    "pack": "u8",
+    "access": "Constant",
+    "unit": "",
+    "doc": "Type of physical sensor used"
+   }
+  ],
+  "events": [],
+  "cmds": []
+ },
+ {
+  "dir": "relay",
+  "srv": "RELAY",
+  "id": 406840918,
+  "desc": "A switching relay.",
+  "regs": [
+   {
+    "name": "Active",
+    "code": 1,
+    "pack": "u8",
+    "access": "Read-write",
+    "unit": "",
+    "doc": "Indicates whether the relay circuit is currently energized or not."
+   },
+   {
+    "name": "Variant",
+    "code": 263,
+    "pack": "u8",
+    "access": "Constant",
+    "unit": "",
+    "doc": "Describes the type of relay used."
+   },
+   {
+    "name": "MaxSwitchingCurrent",
+    "code": 384,
+    "pack": "u32",
+    "access": "",
+    "unit": "mA",
+    "doc": "Constant mA uint32_t. Maximum switching current for a resistive load."
+   }
+  ],
+  "events": [],
+  "cmds": []
+ },
+ {
+  "dir": "rng",
+  "srv": "RNG",
+  "id": 394916002,
+  "desc": "Generates random numbers using entropy sourced from physical processes.\n\nThis typically uses a cryptographical pseudo-random number generator (for example [Fortuna](<https://en.wikipedia.org/wiki/Fortuna_(PRNG)>)),\nwhich is periodically re-seeded with entropy coming from some hardware source.",
+  "regs": [
+   {
+    "name": "Random",
+    "code": 384,
+    "pack": "b",
+    "access": "",
+    "unit": "",
+    "doc": "Read-only bytes. A register that returns a 64 bytes random buffer on every request. This never blocks for a long time. If you need additional random bytes, keep querying the register."
+   },
+   {
+    "name": "Variant",
+    "code": 263,
+    "pack": "u8",
+    "access": "Constant",
+    "unit": "",
+    "doc": "The type of algorithm/technique used to generate the number. `Quantum` refers to dedicated hardware device generating random noise due to quantum effects. `ADCNoise` is the noise from quick readings o"
+   }
+  ],
+  "events": [],
+  "cmds": []
+ },
+ {
+  "dir": "role-manager",
+  "srv": "ROLE_MANAGER",
+  "id": 508264038,
+  "desc": "",
+  "regs": [
+   {
+    "name": "AutoBind",
+    "code": 128,
+    "pack": "u8",
+    "access": "Read-write",
+    "unit": "",
+    "doc": "Normally, if some roles are unfilled, and there are idle services that can fulfill them, the brain device will assign roles (bind) automatically. Such automatic assignment happens every second or so, "
+   },
+   {
+    "name": "AllRolesAllocated",
+    "code": 385,
+    "pack": "u8",
+    "access": "Read-only",
+    "unit": "",
+    "doc": "Indicates if all required roles have been allocated to devices."
+   }
+  ],
+  "events": [
+   {
+    "name": "Change",
+    "code": 3,
+    "pack": "",
+    "doc": ""
+   }
+  ],
+  "cmds": [
+   {
+    "name": "SetRole",
+    "code": 129,
+    "pack": "b[8] u8 s",
+    "doc": "Set role. Can set to empty to remove role binding."
+   },
+   {
+    "name": "ClearAllRoles",
+    "code": 132,
+    "pack": "",
+    "doc": "No args. Remove all role bindings."
+   },
+   {
+    "name": "ListRoles",
+    "code": 131,
+    "pack": "b[12]",
+    "doc": "List all roles and bindings required by the current program. `device_id` and `service_idx` are `0` if role is unbound."
+   }
+  ]
+ },
+ {
+  "dir": "ros",
+  "srv": "ROS",
+  "id": 354743340,
+  "desc": "",
+  "regs": [],
+  "events": [],
+  "cmds": [
+   {
+    "name": "PublishMessage",
+    "code": 129,
+    "pack": "z z s",
+    "doc": "Publishes a JSON-encoded message to the given topic."
+   },
+   {
+    "name": "SubscribeMessage",
+    "code": 130,
+    "pack": "z s",
+    "doc": "Subscribes to a message topic. Subscribed topics will emit message reports."
+   },
+   {
+    "name": "Message",
+    "code": 131,
+    "pack": "z z s",
+    "doc": "A message published on the bus. Message is JSON encoded."
+   }
+  ]
+ },
+ {
+  "dir": "rotary-encoder",
+  "srv": "ROTARY_ENCODER",
+  "id": 284830153,
+  "desc": "An incremental rotary encoder - converts angular motion of a shaft to digital signal.",
+  "regs": [
+   {
+    "name": "Position",
+    "code": 257,
+    "pack": "i32",
+    "access": "Read-only",
+    "unit": "",
+    "doc": "Read-only # int32_t. Upon device reset starts at `0` (regardless of the shaft position). Increases by `1` for a clockwise \"click\", by `-1` for counter-clockwise."
+   },
+   {
+    "name": "ClicksPerTurn",
+    "code": 384,
+    "pack": "u16",
+    "access": "",
+    "unit": "",
+    "doc": "Constant # uint16_t. This specifies by how much `position` changes when the crank does 360 degree turn. Typically 12 or 24."
+   },
+   {
+    "name": "Clicker",
+    "code": 385,
+    "pack": "u8",
+    "access": "Constant",
+    "unit": "",
+    "doc": "The encoder is combined with a clicker. If this is the case, the clicker button service should follow this service in the service list of the device."
+   }
+  ],
+  "events": [],
+  "cmds": []
+ },
+ {
+  "dir": "rotations-per-minute",
+  "srv": "ROTATIONS_PER_MINUTE",
+  "id": 435741329,
+  "desc": "A sensor that measures RPM (rotations per minute) of a rotor.",
+  "regs": [
+   {
+    "name": "Rpm",
+    "code": 257,
+    "pack": "i24.8",
+    "access": "Read-only",
+    "unit": "rpm",
+    "doc": "Read-only rpm i24.8 (int32_t). The RPM reading of the sensor."
+   },
+   {
+    "name": "ClicksPerTurn",
+    "code": 384,
+    "pack": "u8",
+    "access": "",
+    "unit": "",
+    "doc": "Constant uint8_t. The amount of ticks for 1 full rotation."
+   },
+   {
+    "name": "MinRpm",
+    "code": 260,
+    "pack": "i24.8",
+    "access": "Constant",
+    "unit": "rpm",
+    "doc": "Constant rpm i24.8 (int32_t). Lowest rpm that can be reported."
+   },
+   {
+    "name": "MaxRpm",
+    "code": 261,
+    "pack": "i24.8",
+    "access": "Constant",
+    "unit": "rpm",
+    "doc": "Constant rpm i24.8 (int32_t). Highest rpm that can be reported."
+   }
+  ],
+  "events": [],
+  "cmds": []
+ },
+ {
+  "dir": "rover",
+  "srv": "ROVER",
+  "id": 435474539,
+  "desc": "",
+  "regs": [
+   {
+    "name": "Kinematics",
+    "code": 257,
+    "pack": "i16.16 i16.16 i16.16 i16.16 i16.16",
+    "access": "",
+    "unit": "",
+    "doc": "The current position and orientation of the robot."
+   }
+  ],
+  "events": [],
+  "cmds": []
+ },
+ {
+  "dir": "sat-nav",
+  "srv": "SAT_NAV",
+  "id": 433938742,
+  "desc": "A satellite-based navigation system like GPS, Gallileo, ...",
+  "regs": [
+   {
+    "name": "Position",
+    "code": 257,
+    "pack": "u64 i9.23 i9.23 u16.16 i26.6 u16.16",
+    "access": "",
+    "unit": "",
+    "doc": "Reported coordinates, geometric altitude and time of position. Altitude accuracy is 0 if not available."
+   },
+   {
+    "name": "Enabled",
+    "code": 1,
+    "pack": "u8",
+    "access": "Read-write",
+    "unit": "",
+    "doc": "Enables or disables the GPS module"
+   }
+  ],
+  "events": [
+   {
+    "name": "Inactive",
+    "code": 2,
+    "pack": "",
+    "doc": ""
+   }
+  ],
+  "cmds": []
+ },
+ {
+  "dir": "sensor-aggregator",
+  "srv": "SENSOR_AGGREGATOR",
+  "id": 496034245,
+  "desc": "MakeCode support for Jacdac Sensor aggregator service",
+  "regs": [
+   {
+    "name": "Inputs",
+    "code": 128,
+    "pack": "u16 u16 u32 r: b[8] u32 u8 u8 u8 i8",
+    "access": "",
+    "unit": "",
+    "doc": "Set automatic input collection. These settings are stored in flash."
+   },
+   {
+    "name": "NumSamples",
+    "code": 384,
+    "pack": "u32",
+    "access": "",
+    "unit": "",
+    "doc": "Read-only uint32_t. Number of input samples collected so far."
+   },
+   {
+    "name": "SampleSize",
+    "code": 385,
+    "pack": "u8",
+    "access": "",
+    "unit": "",
+    "doc": "Read-only B uint8_t. Size of a single sample."
+   },
+   {
+    "name": "StreamingSamples",
+    "code": 129,
+    "pack": "u32",
+    "access": "",
+    "unit": "",
+    "doc": "Read-write # uint32_t. When set to `N`, will stream `N` samples as `current_sample` reading."
+   },
+   {
+    "name": "CurrentSample",
+    "code": 257,
+    "pack": "b",
+    "access": "",
+    "unit": "",
+    "doc": "Read-only bytes. Last collected sample."
+   }
+  ],
+  "events": [],
+  "cmds": []
+ },
+ {
+  "dir": "serial",
+  "srv": "SERIAL",
+  "id": 297461188,
+  "desc": "",
+  "regs": [
+   {
+    "name": "Connected",
+    "code": 1,
+    "pack": "u8",
+    "access": "Read-write",
+    "unit": "",
+    "doc": "Indicates if the serial connection is active."
+   },
+   {
+    "name": "ConnectionName",
+    "code": 385,
+    "pack": "s",
+    "access": "Read-only",
+    "unit": "",
+    "doc": "User-friendly name of the connection."
+   },
+   {
+    "name": "BaudRate",
+    "code": 128,
+    "pack": "u32",
+    "access": "",
+    "unit": "",
+    "doc": "Read-write baud uint32_t. A positive, non-zero value indicating the baud rate at which serial communication is be established."
+   },
+   {
+    "name": "DataBits",
+    "code": 129,
+    "pack": "u8",
+    "access": "",
+    "unit": "",
+    "doc": "Read-write uint8_t. The number of data bits per frame. Either 7 or 8."
+   },
+   {
+    "name": "StopBits",
+    "code": 130,
+    "pack": "u8",
+    "access": "",
+    "unit": "",
+    "doc": "Read-write # uint8_t. The number of stop bits at the end of a frame. Either 1 or 2."
+   },
+   {
+    "name": "ParityMode",
+    "code": 131,
+    "pack": "u8",
+    "access": "Read-write",
+    "unit": "",
+    "doc": "The parity mode."
+   },
+   {
+    "name": "BufferSize",
+    "code": 132,
+    "pack": "u8",
+    "access": "",
+    "unit": "",
+    "doc": "Read-write # uint8_t. A positive, non-zero value indicating the size of the read and write buffers that should be created."
+   }
+  ],
+  "events": [],
+  "cmds": [
+   {
+    "name": "Send",
+    "code": 128,
+    "pack": "b",
+    "doc": "Send a buffer of data over the serial transport."
+   },
+   {
+    "name": "Received",
+    "code": 128,
+    "pack": "b",
+    "doc": "Raised when a buffer of data is received."
+   }
+  ]
+ },
+ {
+  "dir": "servo",
+  "srv": "SERVO",
+  "id": 318542083,
+  "desc": "MakeCode support for Jacdac Servo service",
+  "regs": [
+   {
+    "name": "Angle",
+    "code": 2,
+    "pack": "i16.16",
+    "access": "Read-write",
+    "unit": "",
+    "doc": "Read-write ° i16.16 (int32_t). Specifies the angle of the arm (request)."
+   },
+   {
+    "name": "Enabled",
+    "code": 1,
+    "pack": "u8",
+    "access": "Read-write",
+    "unit": "",
+    "doc": "Turn the power to the servo on/off."
+   },
+   {
+    "name": "Offset",
+    "code": 129,
+    "pack": "i16.16",
+    "access": "Read-write",
+    "unit": "",
+    "doc": "Read-write ° i16.16 (int32_t). Correction applied to the angle to account for the servo arm drift."
+   },
+   {
+    "name": "MinAngle",
+    "code": 272,
+    "pack": "i16.16",
+    "access": "Constant",
+    "unit": "",
+    "doc": "Constant ° i16.16 (int32_t). Lowest angle that can be set, typically 0 °."
+   },
+   {
+    "name": "MinPulse",
+    "code": 131,
+    "pack": "u16",
+    "access": "",
+    "unit": "",
+    "doc": "Read-write μs uint16_t. The length of pulse corresponding to lowest angle."
+   },
+   {
+    "name": "MaxAngle",
+    "code": 273,
+    "pack": "i16.16",
+    "access": "Constant",
+    "unit": "",
+    "doc": "Constant ° i16.16 (int32_t). Highest angle that can be set, typically 180°."
+   },
+   {
+    "name": "MaxPulse",
+    "code": 133,
+    "pack": "u16",
+    "access": "",
+    "unit": "",
+    "doc": "Read-write μs uint16_t. The length of pulse corresponding to highest angle."
+   },
+   {
+    "name": "StallTorque",
+    "code": 384,
+    "pack": "u16.16",
+    "access": "Constant",
+    "unit": "kg",
+    "doc": "Constant kg/cm u16.16 (uint32_t). The servo motor will stop rotating when it is trying to move a `stall_torque` weight at a radial distance of `1.0` cm."
+   },
+   {
+    "name": "ResponseSpeed",
+    "code": 385,
+    "pack": "u16.16",
+    "access": "Constant",
+    "unit": "s",
+    "doc": "Constant s/60° u16.16 (uint32_t). Time to move 60°."
+   },
+   {
+    "name": "ActualAngle",
+    "code": 257,
+    "pack": "i16.16",
+    "access": "Read-only",
+    "unit": "",
+    "doc": "Read-only ° i16.16 (int32_t). The current physical position of the arm, if the device has a way to sense the position."
+   }
+  ],
+  "events": [],
+  "cmds": []
+ },
+ {
+  "dir": "settings",
+  "srv": "SETTINGS",
+  "id": 285727818,
+  "desc": "",
+  "regs": [],
+  "events": [
+   {
+    "name": "Change",
+    "code": 3,
+    "pack": "",
+    "doc": ""
+   }
+  ],
+  "cmds": [
+   {
+    "name": "Get",
+    "code": 128,
+    "pack": "s",
+    "doc": "Get the value of given setting. If no such entry exists, the value returned is empty."
+   },
+   {
+    "name": "Set",
+    "code": 129,
+    "pack": "z b",
+    "doc": "report Get / / Set the value of a given setting."
+   },
+   {
+    "name": "Delete",
+    "code": 132,
+    "pack": "s",
+    "doc": "Delete a given setting."
+   },
+   {
+    "name": "ListKeys",
+    "code": 130,
+    "pack": "b[12]",
+    "doc": "Return keys of all settings."
+   },
+   {
+    "name": "List",
+    "code": 131,
+    "pack": "b[12]",
+    "doc": "Return keys and values of all settings."
+   },
+   {
+    "name": "Clear",
+    "code": 133,
+    "pack": "",
+    "doc": "No args. Clears all keys."
+   }
+  ]
+ },
+ {
+  "dir": "seven-segment-display",
+  "srv": "SEVEN_SEGMENT_DISPLAY",
+  "id": 425810167,
+  "desc": "A 7-segment numeric display, with one or more digits.",
+  "regs": [
+   {
+    "name": "Digits",
+    "code": 2,
+    "pack": "b",
+    "access": "Read-write",
+    "unit": "",
+    "doc": "Read-write bytes. Each byte encodes the display status of a digit using, where lowest bit 0 encodes segment `A`, bit 1 encodes segments `B`, ..., bit 6 encodes segments `G`, and bit 7 encodes the deci"
+   },
+   {
+    "name": "Brightness",
+    "code": 1,
+    "pack": "u0.16",
+    "access": "Read-write",
+    "unit": "ratio",
+    "doc": "Read-write ratio u0.16 (uint16_t). Controls the brightness of the LEDs. `0` means off."
+   },
+   {
+    "name": "DoubleDots",
+    "code": 128,
+    "pack": "u8",
+    "access": "Read-write",
+    "unit": "",
+    "doc": "Turn on or off the column LEDs (separating minutes from hours, etc.) in of the segment. If the column LEDs is not supported, the value remains false."
+   },
+   {
+    "name": "DigitCount",
+    "code": 384,
+    "pack": "u8",
+    "access": "",
+    "unit": "",
+    "doc": "Constant uint8_t. The number of digits available on the display."
+   },
+   {
+    "name": "DecimalPoint",
+    "code": 385,
+    "pack": "u8",
+    "access": "Constant",
+    "unit": "",
+    "doc": "True if decimal points are available (on all digits)."
+   }
+  ],
+  "events": [],
+  "cmds": [
+   {
+    "name": "SetNumber",
+    "code": 128,
+    "pack": "f64",
+    "doc": "Shows the number on the screen using the decimal dot if available."
+   }
+  ]
+ },
+ {
+  "dir": "soil-moisture",
+  "srv": "SOIL_MOISTURE",
+  "id": 491430835,
+  "desc": "A soil moisture sensor.",
+  "regs": [
+   {
+    "name": "Moisture",
+    "code": 257,
+    "pack": "u0.16",
+    "access": "Read-only",
+    "unit": "ratio",
+    "doc": "Read-only ratio u0.16 (uint16_t). Indicates the wetness of the soil, from `dry` to `wet`."
+   },
+   {
+    "name": "MoistureError",
+    "code": 262,
+    "pack": "u0.16",
+    "access": "Read-only",
+    "unit": "ratio",
+    "doc": "Read-only ratio u0.16 (uint16_t). The error on the moisture reading."
+   },
+   {
+    "name": "Variant",
+    "code": 263,
+    "pack": "u8",
+    "access": "Constant",
+    "unit": "",
+    "doc": "Describe the type of physical sensor."
+   }
+  ],
+  "events": [],
+  "cmds": []
+ },
+ {
+  "dir": "solenoid",
+  "srv": "SOLENOID",
+  "id": 387392458,
+  "desc": "A push-pull solenoid is a type of relay that pulls a coil when activated.",
+  "regs": [
+   {
+    "name": "Pulled",
+    "code": 1,
+    "pack": "u8",
+    "access": "Read-write",
+    "unit": "",
+    "doc": "Indicates whether the solenoid is energized and pulled (on) or pushed (off)."
+   },
+   {
+    "name": "Variant",
+    "code": 263,
+    "pack": "u8",
+    "access": "Constant",
+    "unit": "",
+    "doc": "Describes the type of solenoid used."
+   }
+  ],
+  "events": [],
+  "cmds": []
+ },
+ {
+  "dir": "sound-level",
+  "srv": "SOUND_LEVEL",
+  "id": 346888797,
+  "desc": "Jacdac sound level service",
+  "regs": [
+   {
+    "name": "SoundLevel",
+    "code": 257,
+    "pack": "u0.16",
+    "access": "Read-only",
+    "unit": "ratio",
+    "doc": "Read-only ratio u0.16 (uint16_t). The sound level detected by the microphone"
+   },
+   {
+    "name": "Enabled",
+    "code": 1,
+    "pack": "u8",
+    "access": "Read-write",
+    "unit": "",
+    "doc": "Turn on or off the microphone."
+   },
+   {
+    "name": "LoudThreshold",
+    "code": 6,
+    "pack": "u0.16",
+    "access": "Read-write",
+    "unit": "ratio",
+    "doc": "Read-write ratio u0.16 (uint16_t). Set level at which the `loud` event is generated."
+   },
+   {
+    "name": "QuietThreshold",
+    "code": 5,
+    "pack": "u0.16",
+    "access": "Read-write",
+    "unit": "ratio",
+    "doc": "Read-write ratio u0.16 (uint16_t). Set level at which the `quiet` event is generated."
+   }
+  ],
+  "events": [
+   {
+    "name": "Loud",
+    "code": 1,
+    "pack": "",
+    "doc": ""
+   },
+   {
+    "name": "Quiet",
+    "code": 2,
+    "pack": "",
+    "doc": ""
+   }
+  ],
+  "cmds": []
+ },
+ {
+  "dir": "sound-player",
+  "srv": "SOUND_PLAYER",
+  "id": 335795000,
+  "desc": "",
+  "regs": [
+   {
+    "name": "Volume",
+    "code": 1,
+    "pack": "u0.16",
+    "access": "Read-write",
+    "unit": "ratio",
+    "doc": "Read-write ratio u0.16 (uint16_t). Global volume of the output. ``0`` means completely off. This volume is mixed with each play volumes."
+   }
+  ],
+  "events": [],
+  "cmds": [
+   {
+    "name": "Play",
+    "code": 128,
+    "pack": "s",
+    "doc": "Starts playing a sound."
+   },
+   {
+    "name": "Cancel",
+    "code": 129,
+    "pack": "",
+    "doc": "No args. Cancel any sound playing."
+   },
+   {
+    "name": "ListSounds",
+    "code": 130,
+    "pack": "b[12]",
+    "doc": "Returns the list of sounds available to play."
+   }
+  ]
+ },
+ {
+  "dir": "sound-recorder-with-playback",
+  "srv": "SOUND_RECORDER_WITH_PLAYBACK",
+  "id": 460504912,
+  "desc": "",
+  "regs": [
+   {
+    "name": "Status",
+    "code": 384,
+    "pack": "u8",
+    "access": "Read-only",
+    "unit": "",
+    "doc": "Indicate the current status"
+   },
+   {
+    "name": "Time",
+    "code": 385,
+    "pack": "u16",
+    "access": "",
+    "unit": "ms",
+    "doc": "Read-only ms uint16_t. Milliseconds of audio recorded."
+   },
+   {
+    "name": "Volume",
+    "code": 1,
+    "pack": "u0.8",
+    "access": "Read-write",
+    "unit": "ratio",
+    "doc": "Read-write ratio u0.8 (uint8_t). Playback volume control"
+   }
+  ],
+  "events": [],
+  "cmds": [
+   {
+    "name": "Play",
+    "code": 128,
+    "pack": "",
+    "doc": "No args. Replay recorded audio."
+   },
+   {
+    "name": "Record",
+    "code": 129,
+    "pack": "u16",
+    "doc": "Record audio for N milliseconds."
+   },
+   {
+    "name": "Cancel",
+    "code": 130,
+    "pack": "",
+    "doc": "No args. Cancel record, the `time` register will be updated by already cached data."
+   }
+  ]
+ },
+ {
+  "dir": "sound-spectrum",
+  "srv": "SOUND_SPECTRUM",
+  "id": 360365086,
+  "desc": "",
+  "regs": [
+   {
+    "name": "FrequencyBins",
+    "code": 257,
+    "pack": "b",
+    "access": "",
+    "unit": "",
+    "doc": "Read-only bytes. The computed frequency data."
+   },
+   {
+    "name": "Enabled",
+    "code": 1,
+    "pack": "u8",
+    "access": "Read-write",
+    "unit": "",
+    "doc": "Turns on/off the micropohone."
+   },
+   {
+    "name": "FftPow2Size",
+    "code": 128,
+    "pack": "u8",
+    "access": "",
+    "unit": "",
+    "doc": "Read-write uint8_t. The power of 2 used as the size of the FFT to be used to determine the frequency domain."
+   },
+   {
+    "name": "MinDecibels",
+    "code": 129,
+    "pack": "i16",
+    "access": "",
+    "unit": "dB",
+    "doc": "Read-write dB int16_t. The minimum power value in the scaling range for the FFT analysis data"
+   },
+   {
+    "name": "MaxDecibels",
+    "code": 130,
+    "pack": "i16",
+    "access": "",
+    "unit": "dB",
+    "doc": "Read-write dB int16_t. The maximum power value in the scaling range for the FFT analysis data"
+   },
+   {
+    "name": "SmoothingTimeConstant",
+    "code": 131,
+    "pack": "u0.8",
+    "access": "Read-write",
+    "unit": "ratio",
+    "doc": "Read-write ratio u0.8 (uint8_t). The averaging constant with the last analysis frame. If `0` is set, there is no averaging done, whereas a value of `1` means \"overlap the previous and current buffer q"
+   }
+  ],
+  "events": [],
+  "cmds": []
+ },
+ {
+  "dir": "speech-synthesis",
+  "srv": "SPEECH_SYNTHESIS",
+  "id": 302307733,
+  "desc": "A speech synthesizer",
+  "regs": [
+   {
+    "name": "Enabled",
+    "code": 1,
+    "pack": "u8",
+    "access": "Read-write",
+    "unit": "",
+    "doc": "Determines if the speech engine is in a non-paused state."
+   },
+   {
+    "name": "Lang",
+    "code": 128,
+    "pack": "s",
+    "access": "Read-write",
+    "unit": "",
+    "doc": "Language used for utterances as defined in https://www.ietf.org/rfc/bcp/bcp47.txt."
+   },
+   {
+    "name": "Volume",
+    "code": 129,
+    "pack": "u0.8",
+    "access": "Read-write",
+    "unit": "ratio",
+    "doc": "Read-write ratio u0.8 (uint8_t). Volume for utterances."
+   },
+   {
+    "name": "Pitch",
+    "code": 130,
+    "pack": "u16.16",
+    "access": "Read-write",
+    "unit": "",
+    "doc": "Read-write u16.16 (uint32_t). Pitch for utterances"
+   },
+   {
+    "name": "Rate",
+    "code": 131,
+    "pack": "u16.16",
+    "access": "Read-write",
+    "unit": "",
+    "doc": "Read-write u16.16 (uint32_t). Rate for utterances"
+   }
+  ],
+  "events": [],
+  "cmds": [
+   {
+    "name": "Speak",
+    "code": 128,
+    "pack": "s",
+    "doc": "Adds an utterance to the utterance queue; it will be spoken when any other utterances queued before it have been spoken."
+   },
+   {
+    "name": "Cancel",
+    "code": 129,
+    "pack": "",
+    "doc": "No args. Cancels current utterance and all utterances from the utterance queue."
+   }
+  ]
+ },
+ {
+  "dir": "switch",
+  "srv": "SWITCH",
+  "id": 450008066,
+  "desc": "A switch, which keeps its position.",
+  "regs": [
+   {
+    "name": "Active",
+    "code": 257,
+    "pack": "u8",
+    "access": "Read-only",
+    "unit": "",
+    "doc": "Indicates whether the switch is currently active (on)."
+   },
+   {
+    "name": "Variant",
+    "code": 263,
+    "pack": "u8",
+    "access": "Constant",
+    "unit": "",
+    "doc": "Describes the type of switch used."
+   }
+  ],
+  "events": [
+   {
+    "name": "On",
+    "code": 1,
+    "pack": "",
+    "doc": ""
+   },
+   {
+    "name": "Off",
+    "code": 2,
+    "pack": "",
+    "doc": ""
+   }
+  ],
+  "cmds": []
+ },
+ {
+  "dir": "switch-button",
+  "srv": "SWITCH_BUTTON",
+  "id": 450008066,
+  "desc": "",
+  "regs": [
+   {
+    "name": "Active",
+    "code": 257,
+    "pack": "",
+    "access": "Read-only",
+    "unit": "",
+    "doc": "Indicates whether the switch is currently active (on)."
+   },
+   {
+    "name": "Variant",
+    "code": 263,
+    "pack": "",
+    "access": "Constant",
+    "unit": "",
+    "doc": "Describes the type of switch used."
+   },
+   {
+    "name": "AutoOffDelay",
+    "code": 384,
+    "pack": "",
+    "access": "Constant",
+    "unit": "s",
+    "doc": "Constant s u16.16 (uint32_t). Specifies the delay without activity to automatically turn off after turning on. For example, some light switches in staircases have such a capability."
+   }
+  ],
+  "events": [
+   {
+    "name": "On",
+    "code": 1,
+    "pack": "",
+    "doc": ""
+   },
+   {
+    "name": "Off",
+    "code": 2,
+    "pack": "",
+    "doc": ""
+   }
+  ],
+  "cmds": []
+ },
+ {
+  "dir": "tcp",
+  "srv": "TCP",
+  "id": 457422603,
+  "desc": "MakeCode support for Jacdac TCP service",
+  "regs": [],
+  "events": [],
+  "cmds": [
+   {
+    "name": "Open",
+    "code": 128,
+    "pack": "b[12]",
+    "doc": "Open pair of pipes between network peripheral and a controlling device. In/outbound refers to direction from/to internet."
+   }
+  ]
+ },
+ {
+  "dir": "temperature",
+  "srv": "TEMPERATURE",
+  "id": 337754823,
+  "desc": "A thermometer measuring outside or inside environment.",
+  "regs": [
+   {
+    "name": "Temperature",
+    "code": 257,
+    "pack": "i22.10",
+    "access": "Read-only",
+    "unit": "°C",
+    "doc": "Read-only °C i22.10 (int32_t). The temperature."
+   },
+   {
+    "name": "MinTemperature",
+    "code": 260,
+    "pack": "i22.10",
+    "access": "Constant",
+    "unit": "°C",
+    "doc": "Constant °C i22.10 (int32_t). Lowest temperature that can be reported."
+   },
+   {
+    "name": "MaxTemperature",
+    "code": 261,
+    "pack": "i22.10",
+    "access": "Constant",
+    "unit": "°C",
+    "doc": "Constant °C i22.10 (int32_t). Highest temperature that can be reported."
+   },
+   {
+    "name": "TemperatureError",
+    "code": 262,
+    "pack": "u22.10",
+    "access": "Read-only",
+    "unit": "°C",
+    "doc": "Read-only °C u22.10 (uint32_t). The real temperature is between `temperature - temperature_error` and `temperature + temperature_error`."
+   },
+   {
+    "name": "Variant",
+    "code": 263,
+    "pack": "u8",
+    "access": "Constant",
+    "unit": "",
+    "doc": "Specifies the type of thermometer."
+   }
+  ],
+  "events": [],
+  "cmds": []
+ },
+ {
+  "dir": "timeseries-aggregator",
+  "srv": "TIMESERIES_AGGREGATOR",
+  "id": 294829516,
+  "desc": "",
+  "regs": [
+   {
+    "name": "Now",
+    "code": 384,
+    "pack": "u32",
+    "access": "",
+    "unit": "",
+    "doc": "Read-only μs uint32_t. This can queried to establish local time on the device."
+   },
+   {
+    "name": "FastStart",
+    "code": 128,
+    "pack": "u8",
+    "access": "Read-write",
+    "unit": "",
+    "doc": "When `true`, the windows will be shorter after service reset and gradually extend to requested length. This is ensure valid data is being streamed in program development."
+   },
+   {
+    "name": "DefaultWindow",
+    "code": 129,
+    "pack": "u32",
+    "access": "",
+    "unit": "ms",
+    "doc": "Read-write ms uint32_t. Window for timeseries for which `set_window` was never called. Note that windows returned initially may be shorter if `fast_start` is enabled."
+   },
+   {
+    "name": "DefaultUpload",
+    "code": 130,
+    "pack": "u8",
+    "access": "Read-write",
+    "unit": "",
+    "doc": "Whether labelled timeseries for which `set_upload` was never called should be automatically uploaded."
+   },
+   {
+    "name": "UploadUnlabelled",
+    "code": 131,
+    "pack": "u8",
+    "access": "Read-write",
+    "unit": "",
+    "doc": "Whether automatically created timeseries not bound in role manager should be uploaded."
+   },
+   {
+    "name": "SensorWatchdogPeriod",
+    "code": 132,
+    "pack": "u32",
+    "access": "Read-write",
+    "unit": "ms",
+    "doc": "Read-write ms uint32_t. If no data is received from any sensor within given period, the device is rebooted. Set to `0` to disable (default). Updating user-provided timeseries does not reset the watchd"
+   }
+  ],
+  "events": [],
+  "cmds": [
+   {
+    "name": "Clear",
+    "code": 128,
+    "pack": "",
+    "doc": "No args. Remove all pending timeseries."
+   },
+   {
+    "name": "Update",
+    "code": 131,
+    "pack": "f64 s",
+    "doc": "Add a data point to a timeseries."
+   },
+   {
+    "name": "SetWindow",
+    "code": 132,
+    "pack": "u32 s",
+    "doc": "Set aggregation window. Setting to `0` will restore default."
+   },
+   {
+    "name": "SetUpload",
+    "code": 133,
+    "pack": "u8 s",
+    "doc": "Set whether or not the timeseries will be uploaded to the cloud. The `stored` reports are generated regardless."
+   },
+   {
+    "name": "Stored",
+    "code": 144,
+    "pack": "u32 b[4] f64 f64 f64 u32 u32 s",
+    "doc": "Indicates that the average, minimum and maximum value of a given timeseries are as indicated. It also says how many samples were collected, and the collection p"
+   }
+  ]
+ },
+ {
+  "dir": "traffic-light",
+  "srv": "TRAFFIC_LIGHT",
+  "id": 365137307,
+  "desc": "Controls a mini traffic with a red, orange and green LED.",
+  "regs": [
+   {
+    "name": "Red",
+    "code": 128,
+    "pack": "u8",
+    "access": "Read-write",
+    "unit": "",
+    "doc": "The on/off state of the red light."
+   },
+   {
+    "name": "Yellow",
+    "code": 129,
+    "pack": "u8",
+    "access": "Read-write",
+    "unit": "",
+    "doc": "The on/off state of the yellow light."
+   },
+   {
+    "name": "Green",
+    "code": 130,
+    "pack": "u8",
+    "access": "Read-write",
+    "unit": "",
+    "doc": "The on/off state of the green light."
+   }
+  ],
+  "events": [],
+  "cmds": []
+ },
+ {
+  "dir": "tvoc",
+  "srv": "TVOC",
+  "id": 312849815,
+  "desc": "Measures equivalent Total Volatile Organic Compound levels.",
+  "regs": [
+   {
+    "name": "TVOC",
+    "code": 257,
+    "pack": "u22.10",
+    "access": "Read-only",
+    "unit": "ppb",
+    "doc": "Read-only ppb u22.10 (uint32_t). Total volatile organic compound readings in parts per billion."
+   },
+   {
+    "name": "TVOCError",
+    "code": 262,
+    "pack": "u22.10",
+    "access": "Read-only",
+    "unit": "ppb",
+    "doc": "Read-only ppb u22.10 (uint32_t). Error on the reading data"
+   },
+   {
+    "name": "MinTVOC",
+    "code": 260,
+    "pack": "u22.10",
+    "access": "Constant",
+    "unit": "ppb",
+    "doc": "Constant ppb u22.10 (uint32_t). Minimum measurable value"
+   },
+   {
+    "name": "MaxTVOC",
+    "code": 261,
+    "pack": "u22.10",
+    "access": "Constant",
+    "unit": "ppb",
+    "doc": "Constant ppb u22.10 (uint32_t). Minimum measurable value."
+   }
+  ],
+  "events": [],
+  "cmds": []
+ },
+ {
+  "dir": "unique-brain",
+  "srv": "UNIQUE_BRAIN",
+  "id": 272387813,
+  "desc": "",
+  "regs": [],
+  "events": [],
+  "cmds": []
+ },
+ {
+  "dir": "usb-bridge",
+  "srv": "USB_BRIDGE",
+  "id": 418781770,
+  "desc": "",
+  "regs": [],
+  "events": [],
+  "cmds": [
+   {
+    "name": "DisablePackets",
+    "code": 128,
+    "pack": "",
+    "doc": "No args. Disables forwarding of Jacdac packets."
+   },
+   {
+    "name": "EnablePackets",
+    "code": 129,
+    "pack": "",
+    "doc": "No args. Enables forwarding of Jacdac packets."
+   },
+   {
+    "name": "DisableLog",
+    "code": 130,
+    "pack": "",
+    "doc": "No args. Disables forwarding of serial log messages."
+   },
+   {
+    "name": "EnableLog",
+    "code": 131,
+    "pack": "",
+    "doc": "No args. Enables forwarding of serial log messages."
+   }
+  ]
+ },
+ {
+  "dir": "uv-index",
+  "srv": "UV_INDEX",
+  "id": 527306128,
+  "desc": "The UV Index is a measure of the intensity of ultraviolet (UV) rays from the Sun.",
+  "regs": [
+   {
+    "name": "UvIndex",
+    "code": 257,
+    "pack": "u16.16",
+    "access": "Read-only",
+    "unit": "",
+    "doc": "Read-only uv u16.16 (uint32_t). Ultraviolet index, typically refreshed every second."
+   },
+   {
+    "name": "UvIndexError",
+    "code": 262,
+    "pack": "u16.16",
+    "access": "Read-only",
+    "unit": "",
+    "doc": "Read-only uv u16.16 (uint32_t). Error on the UV measure."
+   },
+   {
+    "name": "Variant",
+    "code": 263,
+    "pack": "u8",
+    "access": "Constant",
+    "unit": "",
+    "doc": "The type of physical sensor and capabilities."
+   }
+  ],
+  "events": [],
+  "cmds": []
+ },
+ {
+  "dir": "verified-telemetry",
+  "srv": "VERIFIED_TELEMETRY",
+  "id": 563381279,
+  "desc": "",
+  "regs": [
+   {
+    "name": "TelemetryStatus",
+    "code": 384,
+    "pack": "u8",
+    "access": "Read-only",
+    "unit": "",
+    "doc": "Reads the telemetry working status, where ``true`` is working and ``false`` is faulty."
+   },
+   {
+    "name": "TelemetryStatusInterval",
+    "code": 128,
+    "pack": "u32",
+    "access": "",
+    "unit": "ms",
+    "doc": "Read-write ms uint32_t. Specifies the interval between computing the fingerprint information."
+   },
+   {
+    "name": "FingerprintType",
+    "code": 385,
+    "pack": "u8",
+    "access": "Constant",
+    "unit": "",
+    "doc": "Type of the fingerprint."
+   },
+   {
+    "name": "FingerprintTemplate",
+    "code": 386,
+    "pack": "u16 b",
+    "access": "",
+    "unit": "",
+    "doc": "Template Fingerprint information of a working sensor."
+   }
+  ],
+  "events": [
+   {
+    "name": "TelemetryStatusChange",
+    "code": 3,
+    "pack": "u8",
+    "doc": ""
+   },
+   {
+    "name": "FingerprintTemplateChange",
+    "code": 128,
+    "pack": "",
+    "doc": ""
+   }
+  ],
+  "cmds": [
+   {
+    "name": "ResetFingerprintTemplate",
+    "code": 128,
+    "pack": "",
+    "doc": "No args. This command will clear the template fingerprint of a sensor and collect a new template fingerprint of the attached sensor."
+   },
+   {
+    "name": "RetrainFingerprintTemplate",
+    "code": 129,
+    "pack": "",
+    "doc": "No args. This command will append a new template fingerprint to the `fingerprintTemplate`. Appending more fingerprints will increase the accuracy in detecting t"
+   }
+  ]
+ },
+ {
+  "dir": "vibration-motor",
+  "srv": "VIBRATION_MOTOR",
+  "id": 406832290,
+  "desc": "A vibration motor.",
+  "regs": [
+   {
+    "name": "MaxVibrations",
+    "code": 384,
+    "pack": "u8",
+    "access": "",
+    "unit": "",
+    "doc": "Constant uint8_t. The maximum number of vibration sequences supported in a single packet."
+   }
+  ],
+  "events": [],
+  "cmds": [
+   {
+    "name": "Vibrate",
+    "code": 128,
+    "pack": "r: u8 u0.8",
+    "doc": "Starts a sequence of vibration and pauses. To stop any existing vibration, send an empty payload."
+   }
+  ]
+ },
+ {
+  "dir": "water-level",
+  "srv": "WATER_LEVEL",
+  "id": 343630573,
+  "desc": "A sensor that measures liquid/water level.",
+  "regs": [
+   {
+    "name": "Level",
+    "code": 257,
+    "pack": "u0.16",
+    "access": "Read-only",
+    "unit": "ratio",
+    "doc": "Read-only ratio u0.16 (uint16_t). The reported water level."
+   },
+   {
+    "name": "LevelError",
+    "code": 262,
+    "pack": "u0.16",
+    "access": "Read-only",
+    "unit": "ratio",
+    "doc": "Read-only ratio u0.16 (uint16_t). The error rage on the current reading"
+   },
+   {
+    "name": "Variant",
+    "code": 263,
+    "pack": "u8",
+    "access": "Constant",
+    "unit": "",
+    "doc": "The type of physical sensor."
+   }
+  ],
+  "events": [],
+  "cmds": []
+ },
+ {
+  "dir": "weight-scale",
+  "srv": "WEIGHT_SCALE",
+  "id": 525160512,
+  "desc": "A weight measuring sensor.",
+  "regs": [
+   {
+    "name": "Weight",
+    "code": 257,
+    "pack": "u16.16",
+    "access": "Read-only",
+    "unit": "kg",
+    "doc": "Read-only kg u16.16 (uint32_t). The reported weight."
+   },
+   {
+    "name": "WeightError",
+    "code": 262,
+    "pack": "u16.16",
+    "access": "Read-only",
+    "unit": "kg",
+    "doc": "Read-only kg u16.16 (uint32_t). The estimate error on the reported reading."
+   },
+   {
+    "name": "ZeroOffset",
+    "code": 128,
+    "pack": "u16.16",
+    "access": "Read-write",
+    "unit": "kg",
+    "doc": "Read-write kg u16.16 (uint32_t). Calibrated zero offset error on the scale, i.e. the measured weight when nothing is on the scale. You do not need to subtract that from the reading, it has already bee"
+   },
+   {
+    "name": "Gain",
+    "code": 129,
+    "pack": "u16.16",
+    "access": "Read-write",
+    "unit": "",
+    "doc": "Read-write u16.16 (uint32_t). Calibrated gain on the weight scale error."
+   },
+   {
+    "name": "MaxWeight",
+    "code": 261,
+    "pack": "u16.16",
+    "access": "Constant",
+    "unit": "kg",
+    "doc": "Constant kg u16.16 (uint32_t). Maximum supported weight on the scale."
+   },
+   {
+    "name": "MinWeight",
+    "code": 260,
+    "pack": "u16.16",
+    "access": "Constant",
+    "unit": "kg",
+    "doc": "Constant kg u16.16 (uint32_t). Minimum recommend weight on the scale."
+   },
+   {
+    "name": "WeightResolution",
+    "code": 264,
+    "pack": "u16.16",
+    "access": "Constant",
+    "unit": "kg",
+    "doc": "Constant kg u16.16 (uint32_t). Smallest, yet distinguishable change in reading."
+   },
+   {
+    "name": "Variant",
+    "code": 263,
+    "pack": "u8",
+    "access": "Constant",
+    "unit": "",
+    "doc": "The type of physical scale"
+   }
+  ],
+  "events": [],
+  "cmds": [
+   {
+    "name": "CalibrateZeroOffset",
+    "code": 128,
+    "pack": "",
+    "doc": "No args. Call this command when there is nothing on the scale. If supported, the module should save the calibration data."
+   },
+   {
+    "name": "CalibrateGain",
+    "code": 129,
+    "pack": "u22.10",
+    "doc": "10 (uint32_t). Call this command with the weight of the thing on the scale."
+   }
+  ]
+ },
+ {
+  "dir": "wifi",
+  "srv": "WIFI",
+  "id": 413852154,
+  "desc": "MakeCode support for Jacdac Wifi service",
+  "regs": [
+   {
+    "name": "Rssi",
+    "code": 257,
+    "pack": "i8",
+    "access": "",
+    "unit": "dB",
+    "doc": "Read-only dB int8_t. Current signal strength. Returns -128 when not connected."
+   },
+   {
+    "name": "Enabled",
+    "code": 1,
+    "pack": "u8",
+    "access": "Read-write",
+    "unit": "",
+    "doc": "Determines whether the WiFi radio is enabled. It starts enabled upon reset."
+   },
+   {
+    "name": "IpAddress",
+    "code": 385,
+    "pack": "b[16]",
+    "access": "",
+    "unit": "",
+    "doc": "Read-only bytes. 0, 4 or 16 byte buffer with the IPv4 or IPv6 address assigned to device if any."
+   },
+   {
+    "name": "Eui48",
+    "code": 386,
+    "pack": "b[6]",
+    "access": "",
+    "unit": "",
+    "doc": "Constant bytes. The 6-byte MAC address of the device. If a device does MAC address randomization it will have to \"restart\"."
+   },
+   {
+    "name": "Ssid",
+    "code": 387,
+    "pack": "s[32]",
+    "access": "Read-only",
+    "unit": "",
+    "doc": "SSID of the access-point to which device is currently connected. Empty string if not connected."
+   }
+  ],
+  "events": [
+   {
+    "name": "GotIp",
+    "code": 1,
+    "pack": "",
+    "doc": ""
+   },
+   {
+    "name": "LostIp",
+    "code": 2,
+    "pack": "",
+    "doc": ""
+   },
+   {
+    "name": "ScanComplete",
+    "code": 128,
+    "pack": "u16 u16",
+    "doc": ""
+   },
+   {
+    "name": "NetworksChanged",
+    "code": 129,
+    "pack": "",
+    "doc": ""
+   },
+   {
+    "name": "ConnectionFailed",
+    "code": 130,
+    "pack": "s",
+    "doc": ""
+   }
+  ],
+  "cmds": [
+   {
+    "name": "LastScanResults",
+    "code": 128,
+    "pack": "b[12]",
+    "doc": "Return list of WiFi network from the last scan. Scans are performed periodically while not connected (in particular, on startup and after current connection dro"
+   },
+   {
+    "name": "AddNetwork",
+    "code": 129,
+    "pack": "z z",
+    "doc": "Automatically connect to named network if available. Also set password if network is not open."
+   },
+   {
+    "name": "Reconnect",
+    "code": 130,
+    "pack": "",
+    "doc": "No args. Enable the WiFi (if disabled), initiate a scan, wait for results, disconnect from current WiFi network if any, and then reconnect (using regular algori"
+   },
+   {
+    "name": "ForgetNetwork",
+    "code": 131,
+    "pack": "s",
+    "doc": "Prevent from automatically connecting to named network in future. Forgetting a network resets its priority to `0`."
+   },
+   {
+    "name": "ForgetAllNetworks",
+    "code": 132,
+    "pack": "",
+    "doc": "No args. Clear the list of known networks."
+   },
+   {
+    "name": "SetNetworkPriority",
+    "code": 133,
+    "pack": "i16 s",
+    "doc": "Set connection priority for a network. By default, all known networks have priority of `0`."
+   },
+   {
+    "name": "Scan",
+    "code": 134,
+    "pack": "",
+    "doc": "No args. Initiate search for WiFi networks. Generates `scan_complete` event."
+   },
+   {
+    "name": "ListKnownNetworks",
+    "code": 135,
+    "pack": "b[12]",
+    "doc": "Return list of known WiFi networks. `flags` is currently always 0."
+   }
+  ]
+ },
+ {
+  "dir": "wind-direction",
+  "srv": "WIND_DIRECTION",
+  "id": 409725227,
+  "desc": "A sensor that measures wind direction.",
+  "regs": [
+   {
+    "name": "WindDirection",
+    "code": 257,
+    "pack": "u16",
+    "access": "",
+    "unit": "",
+    "doc": "Read-only ° uint16_t. The direction of the wind."
+   },
+   {
+    "name": "WindDirectionError",
+    "code": 262,
+    "pack": "u16",
+    "access": "",
+    "unit": "",
+    "doc": "Read-only ° uint16_t. Error on the wind direction reading"
+   }
+  ],
+  "events": [],
+  "cmds": []
+ },
+ {
+  "dir": "wind-speed",
+  "srv": "WIND_SPEED",
+  "id": 458824639,
+  "desc": "A sensor that measures wind speed.",
+  "regs": [
+   {
+    "name": "WindSpeed",
+    "code": 257,
+    "pack": "u16.16",
+    "access": "Read-only",
+    "unit": "m",
+    "doc": "Read-only m/s u16.16 (uint32_t). The velocity of the wind."
+   },
+   {
+    "name": "WindSpeedError",
+    "code": 262,
+    "pack": "u16.16",
+    "access": "Read-only",
+    "unit": "m",
+    "doc": "Read-only m/s u16.16 (uint32_t). Error on the reading"
+   },
+   {
+    "name": "MaxWindSpeed",
+    "code": 261,
+    "pack": "u16.16",
+    "access": "Constant",
+    "unit": "m",
+    "doc": "Constant m/s u16.16 (uint32_t). Maximum speed that can be measured by the sensor."
+   }
+  ],
+  "events": [],
+  "cmds": []
+ },
+ {
+  "dir": "wssk",
+  "srv": "WSSK",
+  "id": 330775038,
+  "desc": "",
+  "regs": [],
+  "events": [],
+  "cmds": [
+   {
+    "name": "Error",
+    "code": 255,
+    "pack": "s",
+    "doc": "Issued when a command fails."
+   },
+   {
+    "name": "SetStreaming",
+    "code": 144,
+    "pack": "u16",
+    "doc": "Enable/disable forwarding of all Jacdac frames, exception reporting, and `dmesg` streaming."
+   },
+   {
+    "name": "PingDevice",
+    "code": 145,
+    "pack": "b",
+    "doc": "Send from gateway when it wants to see if the device is alive. The device currently only support 0-length payload."
+   },
+   {
+    "name": "PingCloud",
+    "code": 146,
+    "pack": "b",
+    "doc": "report PingDevice / / Argument: payload bytes. Send from device to gateway to test connection."
+   },
+   {
+    "name": "GetHash",
+    "code": 147,
+    "pack": "",
+    "doc": "report PingCloud / / No args. Get SHA256 of the currently deployed program."
+   },
+   {
+    "name": "DeployStart",
+    "code": 148,
+    "pack": "u32",
+    "doc": "report GetHash / / Argument: size B uint32_t. Start deployment of a new program."
+   },
+   {
+    "name": "DeployWrite",
+    "code": 149,
+    "pack": "b",
+    "doc": "Payload length must be multiple of 32 bytes."
+   },
+   {
+    "name": "DeployFinish",
+    "code": 150,
+    "pack": "",
+    "doc": "No args. Finish deployment."
+   },
+   {
+    "name": "C2d",
+    "code": 151,
+    "pack": "u8 z b",
+    "doc": "Upload a labelled tuple of values to the cloud. The tuple will be automatically tagged with timestamp and originating device."
+   },
+   {
+    "name": "D2c",
+    "code": 152,
+    "pack": "u8 z b",
+    "doc": "Upload a binary message to the cloud."
+   },
+   {
+    "name": "JacdacPacket",
+    "code": 153,
+    "pack": "b",
+    "doc": "Sent both ways."
+   },
+   {
+    "name": "Dmesg",
+    "code": 154,
+    "pack": "b",
+    "doc": "report JacdacPacket / / Argument: logs bytes. The `logs` field is string in UTF-8 encoding, however it can be split in the middle of UTF-8 code point. Controlle"
+   },
+   {
+    "name": "ExceptionReport",
+    "code": 155,
+    "pack": "b",
+    "doc": "The format is the same as `dmesg` but this is sent on exceptions only and is controlled separately via `exception_en`."
+   }
+  ]
+ }
+]
