@@ -75,6 +75,7 @@ namespace explore {
         tabs: string[]
         tab = 0
         hist: graph.Series[] = []
+        axis = new graph.Axis()
         frozen = false
         lastSample = 0
         gone = false
@@ -178,7 +179,7 @@ namespace explore {
                 const st = graph.stats(s, 0, s.n)
                 if (st.n) { lo = Math.min(lo, st.min); hi = Math.max(hi, st.max) }
             }
-            const r = graph.niceRange(lo, hi, e.lo, e.hi)
+            const r = this.axis.fit(lo, hi, e.lo, e.hi)
             graph.frame(t, gx, y + 1, gw, gh, r[0], r[1], e.dec)
             const cols = [5, 10, 8]
             for (let i = 0; i < this.hist.length; i++) graph.line(t, this.hist[i], 0, this.hist[i].n, r[0], r[1], gx, y + 1, gw, gh, this.hist.length == 1 ? 5 : cols[i])

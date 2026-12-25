@@ -75,6 +75,7 @@ namespace logger {
         }
         if (!any) { app.toast("Choose a sensor first"); sfx.denied(); return false }
         count = 0
+        resetAxes()
         startT = control.millis()
         nextT = startT
         running = true
@@ -179,6 +180,7 @@ namespace logger {
             for (let i = 0; i < n; i++) c.s.push(b.getNumber(NumberFormat.Float32LE, (i * nc + k) * 4))
         }
         count = n
+        resetAxes()
         running = false
         return true
     }
@@ -247,24 +249,47 @@ namespace logger {
         }
     }
 
+    // one y axis per channel (kept between frames so the chart is steady)
+    const axes = [new graph.Axis(), new graph.Axis(), new graph.Axis(), new graph.Axis()]
+    // the chart is drawn into an image and only drawn again when what it shows changes
+    // (new samples, another window, zoom or focus); moving the cursor costs nothing
+    let chartImg: Image = null
+    let chartKey = ""
+    let chartAt = 0
+    function resetAxes() {
+        for (const a of axes) a.reset()
+        chartKey = ""
+    }
+
     function drawChart(t: Image, x: number, y: number, w: number, h: number, from: number, n: number, focus: number, cursor: number) {
         const cs = used()
-        t.fillRect(x, y, w, h, 15)
         t.drawRect(x - 1, y - 1, w + 2, h + 2, 14)
-        for (let i = 1; i < 4; i++) for (let gx = x; gx < x + w; gx += 4) t.setPixel(gx, y + Math.idiv(h * i, 4), 14)
-        // every line uses its own scale, so different units fit together
-        for (let k = cs.length - 1; k >= 0; k--) {
-            const c = cs[k]
-            const st = graph.stats(c.s, from, n)
-            if (!st.n) continue
-            const r = graph.niceRange(st.min, st.max, c.lo, c.hi)
-            const idx = ch.indexOf(c)
-            graph.line(t, c.s, from, Math.max(n, 2), r[0], r[1], x, y, w, h, focus < 0 || focus == k ? COLS[idx] : 14)
-            if (focus == k) {
-                ui.small(t, ui.num(r[1], c.dec), x + 1, y + 1, COLS[idx])
-                ui.small(t, ui.num(r[0], c.dec), x + 1, y + h - 6, COLS[idx])
+        let key = from + "," + n + "," + focus
+        for (const c of cs) key += "," + ch.indexOf(c) + ":" + c.s.ver
+        if (!chartImg || chartImg.width != w || chartImg.height != h) { chartImg = image.create(w, h); chartKey = "" }
+        // while recording, new samples redraw it at most 4 times a second
+        const now = control.millis()
+        if (key != chartKey && (!running || !chartKey || now - chartAt >= 250)) {
+            chartKey = key
+            chartAt = now
+            const g = chartImg
+            g.fill(15)
+            for (let i = 1; i < 4; i++) for (let gx = 0; gx < w; gx += 4) g.setPixel(gx, Math.idiv(h * i, 4), 14)
+            // every line uses its own scale, so different units fit together
+            for (let k = cs.length - 1; k >= 0; k--) {
+                const c = cs[k]
+                const st = graph.stats(c.s, from, n)
+                if (!st.n) continue
+                const idx = ch.indexOf(c)
+                const r = axes[idx].fit(st.min, st.max, c.lo, c.hi)
+                graph.line(g, c.s, from, Math.max(n, 2), r[0], r[1], 0, 0, w, h, focus < 0 || focus == k ? COLS[idx] : 14)
+                if (focus == k) {
+                    ui.small(g, ui.num(r[1], c.dec), 1, 1, COLS[idx])
+                    ui.small(g, ui.num(r[0], c.dec), 1, h - 6, COLS[idx])
+                }
             }
         }
+        t.drawImage(chartImg, x, y)
         if (cursor >= 0 && n > 1) {
             const cx = x + Math.idiv((cursor - from) * (w - 1), Math.max(1, n - 1))
             for (let yy = y; yy < y + h; yy += 2) t.setPixel(cx, yy, 1)

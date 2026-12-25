@@ -379,6 +379,7 @@ namespace learn {
         ins: string
         expl: string
         s: graph.Series
+        axis = new graph.Axis()
         t0 = 0
         last = 0
         m: jd.Mod = null
@@ -421,6 +422,7 @@ namespace learn {
                 if (this.phase == 2 && save.stepDone(this.l, 3)) { app.pop(); return }
                 if (!this.m) { app.toast("No module - MENU for practice"); sfx.denied(); return }
                 this.s.clear()
+                this.axis.reset()
                 this.phase = 1
                 this.t0 = control.millis()
                 this.last = 0
@@ -441,7 +443,7 @@ namespace learn {
             }
             const st = graph.stats(this.s, 0, this.s.n)
             const gh = this.phase == 1 ? ui.bottom() - 36 : 30
-            const r = graph.niceRange(st.n ? st.min : e.lo, st.n ? st.max : e.hi, e.lo, e.hi)
+            const r = this.axis.fit(st.n ? st.min : e.lo, st.n ? st.max : e.hi, e.lo, e.hi)
             graph.frame(t, 3, 15, ui.W - 6, gh, r[0], r[1], e.dec)
             graph.line(t, this.s, 0, this.phase == 1 ? this.s.cap : this.s.n, r[0], r[1], 3, 15, ui.W - 6, gh, 5)
             const y = 18 + gh
