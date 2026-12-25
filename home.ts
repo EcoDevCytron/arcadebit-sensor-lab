@@ -41,25 +41,27 @@ namespace home {
         }
         draw(t: Image) {
             t.fill(15)
-            t.drawTransparentImage(logo.CYTRON_EDU, 15, 1)
+            t.drawTransparentImage(logo.CYTRON_EDU, 15, 0)
             // title
-            ui.outlined(t, "SENSOR:LAB", 50, 41, 5, 9)
-            ui.small(t, "jacdac data lab", 50, 51, 13)
+            ui.outlined(t, "SENSOR:LAB", 50, 38, 5, 9)
+            ui.small(t, "jacdac data lab", 50, 47, 13)
             // live "signal" next to the title
             const ms = control.millis()
-            for (let x = 0; x < 34; x++) t.setPixel(10 + x, 47 + Math.round(Math.sin(x / 4 + ms / 300) * 3), 10)
-            for (let x = 0; x < 34; x++) t.setPixel(116 + x, 47 + Math.round(Math.sin(x / 3 - ms / 400) * 3), 4)
-            const tw = 50, th = 24, x0 = 3, y0 = 59
+            for (let x = 0; x < 34; x++) t.setPixel(10 + x, 44 + Math.round(Math.sin(x / 4 + ms / 300) * 3), 10)
+            for (let x = 0; x < 34; x++) t.setPixel(116 + x, 44 + Math.round(Math.sin(x / 3 - ms / 400) * 3), 4)
+            // tiles a little lower on the ARCADE:BIT (128 high) than in the simulator (120 high)
+            const tw = 50, th = ui.H >= 128 ? 22 : 21, gap = ui.H >= 128 ? 2 : 1, x0 = 3, y0 = 54
             for (let i = 0; i < 6; i++) {
-                const x = x0 + (i % 3) * (tw + 2), y = y0 + Math.idiv(i, 3) * (th + 2)
+                const x = x0 + (i % 3) * (tw + 2), y = y0 + Math.idiv(i, 3) * (th + gap)
                 const sel = i == this.sel
                 ui.panel(t, x, y, tw, th, sel ? 9 : 14, sel ? 5 : 14)
-                icon(t, i, x + tw / 2, y + 8, sel ? 5 : COLS[i])
+                icon(t, i, x + tw / 2, y + 7, sel ? 5 : COLS[i])
                 ui.small(t, NAMES[i], x + Math.idiv(tw - NAMES[i].length * 6, 2), y + th - 7, sel ? 5 : 1)
             }
             const n = jd.deviceCount
             const pr = practice.active().length
             const status = (n ? n + " real" : "0 real") + (pr ? " " + pr + " practice" : "") + (logger.running ? " REC" : "")
+            ui.copyright(t)
             ui.footer(t, status + "  " + save.totalStars() + " stars")
             if (logger.running && Math.idiv(ms, 500) % 2) t.fillCircle(ui.W - 4, ui.H - 6, 2, 2)
         }
