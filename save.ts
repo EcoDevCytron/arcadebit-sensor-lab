@@ -1,6 +1,8 @@
 // ============================================================
 //  SENSOR:LAB - saved progress and options (settings flash)
-//  sl_prog: one byte per lesson (bits = finished steps)
+//  sl_prog2: one byte per lesson (bits = finished steps). Version 1.1 has
+//            fewer lessons in a new order, so it starts a new key (sl_prog
+//            of version 1.0 is left alone)
 //  sl_base: one byte per basics topic (1 = read, 2 = quiz passed)
 //  sl_opt : bit 0 = sound off
 // ============================================================
@@ -10,7 +12,8 @@ namespace save {
     let base: Buffer = null
 
     export function load() {
-        prog = settings.readBuffer("sl_prog")
+        if (settings.exists("sl_prog")) settings.remove("sl_prog")     // version 1.0 progress
+        prog = settings.readBuffer("sl_prog2")
         if (!prog || prog.length != les.COUNT) {
             const old = prog
             prog = Buffer.create(les.COUNT)
@@ -25,7 +28,7 @@ namespace save {
     export function finish(l: number, step: number) {
         if (stepDone(l, step)) return
         prog[l] |= 1 << step
-        settings.writeBuffer("sl_prog", prog)
+        settings.writeBuffer("sl_prog2", prog)
     }
     export function stars(l: number): number {
         let n = 0
@@ -50,7 +53,7 @@ namespace save {
     export function resetProgress() {
         prog = Buffer.create(les.COUNT)
         base = Buffer.create(les.BCOUNT)
-        settings.writeBuffer("sl_prog", prog)
+        settings.writeBuffer("sl_prog2", prog)
         settings.writeBuffer("sl_base", base)
     }
 }

@@ -104,7 +104,8 @@ for (const n in SC) {
 const srcAll = fs.readdirSync(ROOT).filter(f => f.endsWith(".ts")).map(f => fs.readFileSync(path.join(ROOT, f), "utf8")).join("\n")
 const didTags = new Set()
 for (const line of srcAll.split("\n")) if (/did\(/.test(line)) for (const q of line.match(/"([a-z]+)"/g) || []) didTags.add(q.slice(1, -1))
-const PANELS = ["ledring", "bulb", "traffic", "seg7", "dots", "lcd", "braille", "player", "phone", "piano", "servo", "fan", "robot", "relay", "solenoid"]
+// output panels: the scenes panels.ts draws itself
+const PANELS = Array.from(new Set((fs.readFileSync(path.join(ROOT, "panels.ts"), "utf8").match(/sc == "[a-z0-9]+"/g) || []).map(x => x.slice(7, -1))))
 const svcByKey = {}
 for (const s of SV) svcByKey[s.dir] = s
 
@@ -154,6 +155,33 @@ function wrap(s, n) {
     const L = []; let l = ""
     for (const w of s.split(" ")) { if ((l ? l + " " + w : w).length > n) { L.push(l); l = w } else l = l ? l + " " + w : w }
     L.push(l); return L
+}
+
+// ---------- 4. the module list for ages 8-16 (version 1.1) ----------
+const KEEP = ["light-level", "reflected-light", "color", "temperature", "humidity", "soil-moisture", "sound-level",
+    "distance", "motion", "accelerometer", "compass", "magnetic-field-level", "button", "potentiometer", "rotary-encoder",
+    "heart-rate", "led", "traffic-light", "buzzer", "servo", "motor"]
+check(Object.keys(C.modules).join() == KEEP.join(), "lesson modules are exactly the kept list: " + Object.keys(C.modules).join())
+check(COUNT <= 40, "catalogue is small: " + COUNT + " entries")
+for (const k in byKey) {
+    const kind = byKey[k][3]
+    check(C.modules[k] || kind == "Y", k + ": a catalogue entry is a lesson module or a system service")
+}
+for (const k in C.modules) {
+    const m = C.modules[k]
+    check(PANELS.indexOf(m.scene) >= 0 || SCENES.indexOf(m.scene) >= 0, k + ": its scene is drawn (scene script or panel)")
+}
+for (const n of SCENES) check(Object.keys(C.modules).some(k => C.modules[k].scene == n), "scene " + n + " is used by a module")
+check(PANELS.every(p => Object.keys(C.modules).some(k => C.modules[k].scene == p)), "every panel in panels.ts belongs to a module: " + PANELS.join())
+// code for removed modules is gone too
+const removed = ["real-time-clock", "matrix-keypad", "multitouch", "gamepad", "planar-position", "gyroscope", "magnetometer",
+    "dot-matrix", "seven-segment-display", "character-screen", "braille-display", "speech-synthesis", "led-single", "analog-button"]
+for (const k of removed) check(srcAll.indexOf('"' + k + '"') < 0, "no code left for removed module " + k)
+check(GROUPS_OK(), "every group has a module or is the system group")
+function GROUPS_OK() {
+    const g = C.groups
+    for (let i = 0; i < g.length - 1; i++) if (!Object.keys(C.modules).some(k => C.modules[k].group == i)) return false
+    return true
 }
 
 console.log(pass + " passed, " + fail + " failed")

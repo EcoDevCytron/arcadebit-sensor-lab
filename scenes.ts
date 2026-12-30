@@ -94,9 +94,9 @@ namespace scenes {
     }
     function band(x: number, n: number): number { return ui.clamp(Math.floor(x * n), 0, n - 1) }
 
+    const a: number[] = [0, 0, 0, 0, 0, 0]       // op arguments (reused every frame)
     function run(t: Image, m: jd.Mod, raw0: number, ms: number, dt: number) {
         let p = 0, opi = 0
-        const a: number[] = [0, 0, 0, 0, 0, 0]
         while (p < prog.length) {
             const op = prog[p++]
             const nc = prog[p++]
@@ -223,16 +223,19 @@ namespace scenes {
         const ms = control.millis()
         const T = t
         t = ui.canvas(w, h)
-        const nv = (i: number) => vals.length > i && !isNaN(vals[i]) ? ui.norm(vals[i], e.lo, e.hi) : 0.5
-        for (let i = 0; i < 3; i++) vv[11 + i] = nv(4 + i)
+        for (let i = 0; i < 3; i++) vv[11 + i] = nv(vals, 4 + i, e)
         // heart beat pulse from the value in bpm
         const v0 = vals.length ? vals[0] : NaN
         const per = 60000 / (e.key == "heart-rate" && !isNaN(v0) ? Math.max(30, v0) : 70)
         const ph = (ms % per) / per
         vv[10] = ph < 0.15 ? 1 - ph / 0.15 : 0
-        script(t, e.scene, nv(0), nv(1), nv(2), isNaN(v0) ? 0 : v0, m, h)
+        script(t, e.scene, nv(vals, 0, e), nv(vals, 1, e), nv(vals, 2, e), isNaN(v0) ? 0 : v0, m, h)
         extras(t, e, vals, m, w, h, ms)
         T.drawImage(t, x, y)
+    }
+
+    function nv(vals: number[], i: number, e: cat.Entry): number {
+        return vals.length > i && !isNaN(vals[i]) ? ui.norm(vals[i], e.lo, e.hi) : 0.5
     }
 
     function extras(t: Image, e: cat.Entry, vals: number[], m: jd.Mod, w: number, h: number, ms: number) {
@@ -245,59 +248,24 @@ namespace scenes {
             ui.tag(t, 2, 2, colorName(vals[0], vals[1], vals[2]), near == 15 ? 13 : near)
             return
         }
-        if (s == "keypad") {
-            const labels = "123A456B789C*0#D"
-            for (let i = 0; i < 16; i++) {
-                const on = vals.indexOf(i) >= 0
-                const kx = 48 + (i % 4) * 16, ky = 14 + Math.idiv(i, 4) * 15
-                t.fillRect(kx + 1, ky + 1, 14, 13, on ? 5 : 14)
-                ui.print(t, labels.charAt(i), kx + 6, ky + 4, on ? 15 : 1)
-            }
-            ui.tag(t, 2, 2, vals.length ? "KEY " + labels.charAt(vals[0]) : "NO KEY", vals.length ? 5 : 13)
-            return
-        }
-        if (s == "touch") {
-            const n = Math.max(4, vals.length)
-            const pw = Math.idiv(w - 20, n)
-            let any = false
-            for (let i = 0; i < n; i++) {
-                const on = vals.length > i && vals[i] > 300
-                if (on) any = true
-                t.fillRect(12 + i * pw, 24, pw - 4, h - 38, on ? 10 : 14)
-            }
-            ui.tag(t, 2, 2, any ? "TOUCH!" : "NO TOUCH", any ? 10 : 13)
-            return
-        }
-        if (s == "clock") {
-            const two = (n: number) => (n < 10 ? "0" : "") + Math.round(n)
-            if (vals.length > 6) {
-                ui.print(t, two(vals[4]) + ":" + two(vals[5]) + ":" + two(vals[6]), 96, (h >> 1) - 6, 1)
-                ui.small(t, vals[0] + "-" + two(vals[1]) + "-" + two(vals[2]), 96, (h >> 1) + 6, 13)
-            }
-            return
-        }
         if (s == "dist" && m && sfx.on && !isNaN(v0) && v0 < 40) {
             const period = v0 < 15 ? 120 : 200 + Math.round(v0 * 25)
             if (ms - beepT > period) { beepT = ms; sfx.beep(v0 < 15 ? 1400 : 1000) }
         }
-        if ((s == "button" || s == "switch") && m) {
+        if (s == "button" && m) {
             ui.small(t, "presses " + lab.count(m, 1), 96, h - 20, 1)
             if (m.evT && ms - m.evT < 1500) ui.small(t, cat.eventName(m.ci, m.evCode).toUpperCase() + "!", 96, h - 12, 5)
         }
-        if (e.kind == cat.K_MULTI && s != "gamepad" && s != "xy") {
+        if (e.kind == cat.K_MULTI) {
             let line = ""
             for (let i = 0; i < Math.min(3, vals.length); i++) line += e.field(i) + " " + ui.num(vals[i], e.dec) + "  "
             t.fillRect(0, h - 9, line.length * 6, 9, 15)
             ui.small(t, line, 2, h - 7, 1)
-        } else if (!isNaN(v0) && s != "xy" && s != "gamepad") {
+        } else if (!isNaN(v0)) {
             const str = ui.num(v0, e.dec) + (e.unit ? " " + e.unit : "")
             const sw = str.length * 6 + 4
             t.fillRect(w - sw - 2, 2, sw, 10, 15)
             ui.print(t, str, w - sw, 3, 1)
-        }
-        if (s == "gauge") {
-            ui.big(t, isNaN(v0) ? "--" : ui.num(v0, Math.min(e.dec, 1)), 124, (h >> 1) - 4, 1)
-            if (e.kind != cat.K_SYSTEM) ui.tag(t, 2, 2, e.name.toUpperCase(), 5)
         }
     }
 

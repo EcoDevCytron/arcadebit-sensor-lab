@@ -5,69 +5,26 @@ const ROOT = path.join(__dirname, "..")
 const C = require("../content/modules.js")
 const S = require("./services.json")
 
-// short descriptions for services that are not classroom modules
+// The console only lists the classroom modules that have lessons (content/modules.js)
+// plus these system services, which turn up on a classroom bus (power module, other
+// brains, hubs) or on the console itself. Every other Jacdac service is left out to
+// keep the program small: if one is plugged in, EXPLORE shows it as "Service 0x...".
 const SYS = {
-    "arcade-gamepad": "Arcade-style gamepad buttons (A, B, D-pad).",
-    "arcade-screen": "A colour pixel screen driven by MakeCode Arcade.",
-    "arcade-sound": "Streams Arcade game sound to a speaker module.",
-    "azure-iot-hub-health": "Health of a connection to Microsoft Azure IoT Hub.",
-    "barcode-reader": "Reads barcodes and QR codes and reports the text.",
-    "bit-radio": "Bridges Jacdac to the micro:bit radio.",
     "bootloader": "Lets a module receive new firmware (updates).",
     "bridge": "Joins two Jacdac buses together.",
-    "capacitive-button": "Calibration helper for touch buttons.",
-    "cloud-adapter": "Sends data to and from a cloud service.",
-    "cloud-configuration": "Settings for a cloud connection.",
-    "codal-message-bus": "Forwards micro:bit (CODAL) events over Jacdac.",
-    "control": "Every module has it: announces services, identify, reset.",
-    "cursor-character-screen": "A text screen with a cursor (LCD/OLED).",
     "dashboard": "A device that shows a dashboard of other modules.",
-    "device-script-condition": "Signal used by DeviceScript programs.",
-    "device-script-manager": "Runs DeviceScript programs on a module.",
-    "devs-dbg": "Debugger for DeviceScript programs.",
-    "dmx": "Sends DMX512 commands to stage lights.",
-    "gpio": "General-purpose pins: reads and sets digital/analog pins.",
-    "hid-adapter": "Maps Jacdac buttons to computer keyboard/mouse.",
-    "hid-joystick": "Acts as a joystick for a computer (USB HID).",
-    "hid-keyboard": "Acts as a keyboard for a computer (USB HID).",
-    "hid-mouse": "Acts as a mouse for a computer (USB HID).",
-    "i2c": "Talks to I2C chips through a module.",
-    "indexed-screen": "A palette (indexed colour) pixel screen.",
     "infrastructure": "Marks a device that is part of the bus itself (hub, bridge).",
-    "iot-hub": "Sends messages to an IoT hub.",
-    "keyboard": "Acts as a keyboard for a computer.",
-    "keyboard-client": "Reports keys pressed on a computer keyboard.",
-    "led-strip": "Runs light programs on long LED strips.",
     "logger": "Sends debug messages from modules.",
-    "microphone": "Records raw sound samples.",
-    "midi-output": "Sends MIDI music messages to instruments.",
-    "model-runner": "Runs a machine-learning model and reports its outputs.",
-    "mouse": "Acts as a mouse for a computer.",
-    "pccontroller": "Asks a computer to open web pages or apps.",
-    "pcmonitor": "Measures a computer monitor.",
+    "power": "Jacdac power module: feeds the bus so motors, servos and LED rings get enough current.",
     "power-supply": "A power supply that can be switched and set.",
-    "pressure-button": "Pressure threshold settings for buttons.",
-    "proto-test": "Used to test the Jacdac protocol itself.",
-    "proxy": "A brain running in proxy (dongle) mode.",
-    "rng": "Makes truly random numbers from physical noise.",
-    "role-manager": "Remembers which module plays which role in a program.",
-    "ros": "Bridges to the Robot Operating System (ROS).",
-    "rover": "Position and speed of a robot rover.",
-    "sat-nav": "Satellite navigation (GPS): latitude, longitude, altitude.",
-    "sensor-aggregator": "Collects samples from several sensors together.",
-    "serial": "A serial (UART) port over Jacdac.",
+    "proxy": "A device that only passes Jacdac packets on (no program of its own).",
+    "role-manager": "Matches the roles in a program to the modules on the bus.",
     "settings": "Stores settings on a module.",
-    "sound-recorder-with-playback": "Records a short sound and plays it back.",
-    "sound-spectrum": "Splits sound into frequency bands (like a music visualiser).",
-    "switch-button": "An on/off switch.",
-    "tcp": "Network (TCP) connections.",
-    "timeseries-aggregator": "Collects time-series data for upload.",
     "unique-brain": "Marks the one main brain on the bus.",
     "usb-bridge": "Connects the bus to a computer over USB.",
-    "verified-telemetry": "Checks sensor data is genuine and healthy.",
-    "wifi": "Wi-Fi connection: network scanning and signal strength.",
-    "wssk": "Secure connection to a cloud server.",
 }
+const SYS_NAMES = { "power": "Power module" }
+const SYS_GROUP = C.groups.length - 1
 const PACK_FIX = { "analog-button": "u0.16", "switch-button": "u8" }
 
 function esc(s) { return JSON.stringify(s) }
@@ -84,6 +41,7 @@ const lessonKeys = Object.keys(C.modules)
 for (const sv of S) {
     if (seen[sv.id]) continue
     const m = C.modules[sv.dir]
+    if (!m && !SYS[sv.dir]) continue
     const rd = sv.regs.find(r => r.code == 0x101)
     let fmt = rd ? (rd.pack || PACK_FIX[sv.dir] || "") : ""
     let kind = "Y"
@@ -93,8 +51,8 @@ for (const sv of S) {
     seen[sv.id] = 1
     const e = {
         id: sv.id, key: sv.dir, sv,
-        name: m ? m.name : sv.dir.replace(/-/g, " ").replace(/^./, c => c.toUpperCase()),
-        kind, group: m ? m.group : 11, fmt: (m && m.out) ? "" : fmt,
+        name: m ? m.name : SYS_NAMES[sv.dir] || sv.dir.replace(/-/g, " ").replace(/^./, c => c.toUpperCase()),
+        kind, group: m ? m.group : SYS_GROUP, fmt: (m && m.out) ? "" : fmt,
         unit: m && m.unit !== undefined ? m.unit : (rd ? rd.unit.replace("ratio", "") : ""),
         mul: m && m.mul !== undefined ? m.mul : 1,
         dec: m && m.dec !== undefined ? m.dec : 2,
@@ -251,9 +209,9 @@ C.groups.forEach((g, gi) => {
         M.push("")
     }
 })
-M.push("## Part 4 - Every Jacdac service")
+M.push("## Part 4 - Module types")
 M.push("")
-M.push("The LIBRARY on the console lists all " + entries.length + " service types from the Jacdac specification. Modules marked *System / advanced* are used by Jacdac itself or by advanced projects; the lab still recognises them and shows their raw data.")
+M.push("The LIBRARY on the console lists these " + entries.length + " service types: the " + lessonKeys.length + " classroom modules and a few system services. Modules marked *System / advanced* are used by Jacdac itself; the lab recognises them but has no lesson for them. Other Jacdac modules still appear in EXPLORE as \"Service 0x...\" with their raw data.")
 M.push("")
 M.push("| Service | ID | Kind | Reading | Events | Description |")
 M.push("|---|---|---|---|---|---|")

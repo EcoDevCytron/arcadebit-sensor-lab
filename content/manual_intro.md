@@ -10,7 +10,7 @@ This manual has four parts:
 1. **Using SENSOR:LAB**: setting up, controls, every screen, the data logger, USB export and a guide for teachers.
 2. **Jacdac basics course**: the 8 short topics in LEARN, with the check-up answers.
 3. **Module lessons**: every lesson as it appears on the console, with the TRY IT challenges, the MEASURE task and the quiz answers.
-4. **Every Jacdac service**: the full list of module types the lab recognises.
+4. **Module types**: the list of module types the lab recognises.
 
 ## Part 1 - Using SENSOR:LAB
 
@@ -138,10 +138,12 @@ Open a saved recording from the setup screen with **OPEN SAVED RECORDING**.
 
 ### LIBRARY
 
-Every Jacdac module type the lab recognises (116 services), grouped by topic: light
-and colour, weather and air, water and soil, sound, motion and position, touch and
-controls, body and health, electricity and time, lights and displays, sound makers,
-movers, and advanced/system services. Open one with A to read what it does, its
+The 21 classroom module types the lab teaches (16 sensors and 5 outputs) and a few
+system services (power module, hubs, other brains), grouped by topic: light and
+colour, weather and air, water and soil, sound, motion and position, touch and
+controls, body and health, lights and displays, sound makers, movers, and
+advanced/system services. Other Jacdac modules still show up in EXPLORE as
+"Service 0x..." with their raw data, but have no picture, graph or lesson. Open one with A to read what it does, its
 reading format, events, registers and commands. A in the detail screen offers: open
 the lesson, add a practice module, or open the connected module.
 

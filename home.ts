@@ -59,7 +59,7 @@ namespace home {
                 ui.small(t, NAMES[i], x + Math.idiv(tw - NAMES[i].length * 6, 2), y + th - 7, sel ? 5 : 1)
             }
             const n = jd.deviceCount
-            const pr = practice.active().length
+            const pr = practice.count()
             const status = (n ? n + " real" : "0 real") + (pr ? " " + pr + " practice" : "") + (logger.running ? " REC" : "")
             ui.copyright(t)
             ui.footer(t, status + "  " + save.totalStars() + " stars")

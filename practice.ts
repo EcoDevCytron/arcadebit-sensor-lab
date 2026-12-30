@@ -9,6 +9,7 @@
 
 namespace practice {
     export const MAX = 8
+    export let sent = 0        // readings the practice modules have sent (tests/hook_perf.ts)
 
     // a sensor whose reading comes from a function
     class VSensor extends jacdac.SensorServer {
@@ -16,10 +17,13 @@ namespace practice {
             super(v.e.id)
         }
         protected serializeState(): Buffer {
+            sent++
             return cat.pack(this.v.e.fmt, this.v.raw)
         }
         fire(code: number) { this.sendEvent(code) }
     }
+    // the same server, seen from outside (setStreaming is public on SensorServer)
+    function asSensor(v: Virt): VSensor { return v.srv instanceof VSensor ? v.srv as VSensor : null }
     // an output that remembers registers that were set
     class VOutput extends jacdac.Server {
         regs: Buffer[] = []
@@ -66,14 +70,10 @@ namespace practice {
                 const o = new VOutput(this)
                 // constants a real module would report
                 if (this.e.key == "led") o.put(0x182, cat.pack("u16", [12]))
-                if (this.e.key == "dot-matrix") { o.put(0x181, cat.pack("u16", [5])); o.put(0x182, cat.pack("u16", [5])) }
-                if (this.e.key == "seven-segment-display") o.put(0x180, cat.pack("u8", [4]))
-                if (this.e.key == "character-screen") { o.put(0x180, cat.pack("u8", [2])); o.put(0x181, cat.pack("u8", [16])) }
                 this.srv = o
             } else {
                 this.srv = new VSensor(this)
-                if (this.e.key == "button" || this.e.key == "switch" || this.e.key == "motion" ||
-                    this.e.key == "analog-button") this.knob = 0
+                if (this.e.key == "button" || this.e.key == "motion") this.knob = 0
             }
             this.compute(0)
         }
@@ -85,6 +85,14 @@ namespace practice {
             if (this.srv.serviceIndex === undefined || this.srv.serviceIndex === null) this.srv.start()
             else this.srv.running = true
         }
+        // jd asks a practice sensor to stream like a real module would be
+        // asked over the bus (no packets needed: it is our own server)
+        stream(iv: number, samples: number) {
+            const s = asSensor(this)
+            if (!s || !this.running) return
+            if (samples) s.streamingInterval = iv
+            s.setStreaming(samples)
+        }
         sendEvent(code: number) {
             if (this.srv instanceof VSensor) (this.srv as VSensor).fire(code)
         }
@@ -92,7 +100,8 @@ namespace practice {
             this.auto = false
             this.knob = ui.clamp(this.knob + d, 0, 1)
         }
-        // knob 0..1 -> raw reading values (before the display multiplier)
+        // knob 0..1 -> raw reading values (before the display multiplier).
+        // Runs 10 times a second; fills this.raw in place (no garbage).
         compute(ms: number) {
             const e = this.e
             if (this.auto) {
@@ -101,58 +110,43 @@ namespace practice {
                 this.knob = ui.clamp(this.knob, 0, 1)
             }
             const k = this.knob
-            const k1 = (v: number) => v / (e.mul || 1)
-            const lin = (f: number) => k1(e.lo + f * (e.hi - e.lo))
+            const mul = e.mul || 1
+            const lin = (e.lo + k * (e.hi - e.lo)) / mul
             const key = e.key
+            const r = this.raw
             if (key == "accelerometer") {
                 const a = (k - 0.5) * Math.PI
-                this.raw = [Math.sin(a), Math.sin(ms / 900) * 0.05, -Math.cos(a)]
-            } else if (key == "gyroscope") {
-                this.raw = [0, 0, (k - 0.5) * 2 * 400]
-            } else if (key == "magnetometer") {
-                const a = k * 2 * Math.PI
-                this.raw = [Math.cos(a) * 40000, Math.sin(a) * 40000, -20000]
+                setRaw(r, 3, Math.sin(a), Math.sin(ms / 900) * 0.05, -Math.cos(a))
             } else if (key == "color") {
                 const h = k * 6
-                const r = ui.clamp(Math.abs(h - 3) - 1, 0, 1)
-                const g = ui.clamp(2 - Math.abs(h - 2), 0, 1)
-                const b = ui.clamp(2 - Math.abs(h - 4), 0, 1)
-                this.raw = [r, g, b]
-            } else if (key == "gamepad") {
-                this.raw = [k > 0.9 ? 16 : 0, (k - 0.5) * 2, 0]
-            } else if (key == "planar-position") {
-                this.raw = [(k - 0.5) * 400, Math.sin(ms / 1500) * 50]
-            } else if (key == "real-time-clock") {
-                const s = Math.idiv(ms, 1000)
-                this.raw = [2026, 12, 22, 2, 9 + Math.idiv(s, 3600) % 24, Math.idiv(s, 60) % 60, s % 60]
-            } else if (key == "matrix-keypad") {
-                const kk = Math.floor(k * 17) - 1
-                this.raw = kk >= 0 ? [kk] : []
-            } else if (key == "multitouch") {
-                const pads = [0, 0, 0, 0]
-                const p = Math.floor(k * 5) - 1
-                if (p >= 0 && p < 4) pads[p] = 800
-                this.raw = pads
+                setRaw(r, 3, ui.clamp(Math.abs(h - 3) - 1, 0, 1), ui.clamp(2 - Math.abs(h - 2), 0, 1), ui.clamp(2 - Math.abs(h - 4), 0, 1))
             } else if (key == "rotary-encoder") {
-                this.raw = [Math.round(lin(k))]
+                setRaw(r, 1, Math.round(lin), 0, 0)
             } else if (e.kind == cat.K_MULTI) {
-                this.raw = []
-                for (let f = 0; f < e.width; f++) this.raw.push(lin(k))
+                setRaw(r, Math.min(3, e.width), lin, lin, lin)
             } else if (e.lo == e.hi) {
-                this.raw = [k * 100]
+                setRaw(r, 1, k * 100, 0, 0)
             } else {
-                this.raw = [lin(k)]
+                setRaw(r, 1, lin, 0, 0)
             }
             // digital modules send events when they switch
             const high = k >= 0.5
             if (high != this.lastHigh) {
                 this.lastHigh = high
-                if (key == "button" || key == "analog-button" || key == "switch" || key == "magnetic-field-level")
+                if (key == "button" || key == "magnetic-field-level")
                     this.sendEvent(high ? 1 : 2)
                 else if (key == "motion" && high) this.sendEvent(1)
                 else if (key == "sound-level") this.sendEvent(high ? 1 : 2)
             }
         }
+    }
+
+    function setRaw(r: number[], n: number, a: number, b: number, c: number) {
+        cat.cut(r, n)
+        while (r.length < n) r.push(0)
+        r[0] = a
+        if (n > 1) r[1] = b
+        if (n > 2) r[2] = c
     }
 
     export const list: Virt[] = []     // every practice module ever made (reused)
@@ -164,6 +158,11 @@ namespace practice {
         return e.isSensor && e.les >= 0
     }
     export function active(): Virt[] { return list.filter(v => v.running) }
+    export function count(): number {
+        let n = 0
+        for (const v of list) if (v.running) n++
+        return n
+    }
     export function isOn(ci: number): Virt {
         for (const v of list) if (v.e.i == ci && v.running) return v
         return null
@@ -189,8 +188,12 @@ namespace practice {
     }
 
     export function init() {
+        // 10 times a second is as often as a practice module can be read (jd.FAST)
+        let last = 0
         app.onFrame(() => {
             const ms = control.millis()
+            if (ms - last < 100) return
+            last = ms
             for (const v of list) if (v.running && !v.e.isOutput) v.compute(ms)
         })
     }

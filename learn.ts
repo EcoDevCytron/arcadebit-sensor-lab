@@ -205,6 +205,7 @@ namespace learn {
             if (this.scene >= 0 && this.page == 0) {
                 const e = cat.get(this.scene)
                 const m = jd.firstOf(this.scene)
+                if (m) m.want(true)
                 const h = ui.bottom() - y - 10
                 if (e.isOutput) panels.draw(t, e, m, 0, y, ui.W, h)
                 else scenes.draw(t, e, m && m.vals.length ? m.vals : demoVals(e), m, 0, y, ui.W, h)
@@ -230,9 +231,6 @@ namespace learn {
         const n = Math.max(1, e.width)
         for (let i = 0; i < n; i++) v.push(lo + (hi - lo) * (i == 0 ? p : 0.5 + 0.3 * Math.sin(control.millis() / 900 + i)))
         if (e.key == "accelerometer") { v[0] = Math.sin(control.millis() / 1500) * 0.7; v[1] = 0; v[2] = -0.7 }
-        if (e.key == "real-time-clock") { const s = Math.idiv(control.millis(), 1000); v[0] = 2026; v[4] = 10; v[5] = Math.idiv(s, 60) % 60; v[6] = s % 60 }
-        if (e.key == "matrix-keypad") return [Math.idiv(control.millis(), 800) % 16]
-        if (e.key == "gamepad") v[0] = 0
         return v
     }
 
@@ -284,6 +282,7 @@ namespace learn {
         leave() { lab.eventHook = null; lab.didHook = null }
         tick() {
             if (!this.m || jd.mods.indexOf(this.m) < 0) this.m = jd.firstOf(this.ci)
+            if (this.m) this.m.want(true)
             const k = this.tasks[this.cur]
             if (!k || this.finished) return
             if (this.doneT) {
@@ -393,6 +392,7 @@ namespace learn {
         }
         tick() {
             if (!this.m || jd.mods.indexOf(this.m) < 0) this.m = jd.firstOf(this.e.i)
+            if (this.m) this.m.want(true)
             if (this.phase != 1) return
             const now = control.millis()
             if (now - this.last >= 100) {

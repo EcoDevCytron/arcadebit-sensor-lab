@@ -106,7 +106,10 @@ namespace logger {
         if (count >= CAP || (STOPS[stopAt] && (count - 1) * RATES[rate] >= STOPS[stopAt] * 1000)) stop()
     }
     export function update() {
-        if (!running || paused) return
+        if (!running) return
+        // keep the recorded modules streaming (jd only streams what a screen asks for)
+        for (const c of ch) if (c.s && c.m) c.m.want(true)
+        if (paused) return
         const now = control.millis()
         if (now >= nextT) {
             nextT += RATES[rate]
@@ -216,7 +219,7 @@ namespace logger {
             const mods: jd.Mod[] = [null]
             const fs: number[] = [0]
             for (const m of jd.sensors()) {
-                const w = Math.min(m.e.width, m.e.key == "real-time-clock" ? 7 : 4)
+                const w = Math.min(m.e.width, 4)
                 for (let f = 0; f < w; f++) {
                     names.push(ui.fit(m.e.name, 14) + (w > 1 ? " " + m.e.field(f) : "") + (m.virt ? " P" : ""))
                     mods.push(m); fs.push(f)

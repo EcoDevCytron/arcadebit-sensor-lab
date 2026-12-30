@@ -29,7 +29,7 @@ namespace pract {
         }
         draw(t: Image) {
             t.fill(15)
-            ui.header(t, "PRACTICE MODULES", practice.active().length + "/" + practice.MAX)
+            ui.header(t, "PRACTICE MODULES", practice.count() + "/" + practice.MAX)
             const y0 = ui.TOP + 2
             this.list.rows = Math.idiv(ui.bottom() - y0 - 20, 11)
             this.list.keep(this.items.length)

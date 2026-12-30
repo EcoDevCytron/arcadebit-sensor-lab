@@ -9,8 +9,6 @@ namespace explore {
         if (!m.readable) return m.evN ? m.evN + " events" : ""
         if (!m.vals.length) return "..."
         if (m.e.scene == "color") return scenes.colorName(m.v(0), m.v(1), m.v(2))
-        if (m.e.key == "real-time-clock") return Math.round(m.v(4)) + ":" + (m.v(5) < 10 ? "0" : "") + Math.round(m.v(5))
-        if (m.e.key == "matrix-keypad") return m.vals.length ? "key " + m.vals[0] : "-"
         return ui.num(m.v(0), Math.min(m.e.dec, 2)) + (m.e.unit ? " " + m.e.unit : "")
     }
 
@@ -19,11 +17,18 @@ namespace explore {
         list = new ui.List(1)
         mods: jd.Mod[] = []
         ver = -1
+        empty: string[] = null
         tick() {
             if (this.ver != jd.version) {
                 this.ver = jd.version
                 this.mods = jd.visible()
                 this.list.keep(this.mods.length)
+            }
+            // only the rows on screen need readings, and 2 a second is enough
+            for (let r = 0; r < this.list.rows; r++) {
+                const i = this.list.top + r
+                if (i >= this.mods.length) break
+                this.mods[i].want(false)
             }
         }
         key(k: number) {
@@ -46,7 +51,8 @@ namespace explore {
             this.list.rows = Math.idiv(ui.bottom() - y0, 12)
             this.list.keep(this.mods.length)
             if (!this.mods.length) {
-                const lines = ui.wrap("No modules yet. Plug a Jacdac module into the ARCADE:BIT, or press A to add a PRACTICE module.", 24)
+                if (!this.empty) this.empty = ui.wrap("No modules yet. Plug a Jacdac module into the ARCADE:BIT, or press A to add a PRACTICE module.", 24)
+                const lines = this.empty
                 for (let i = 0; i < lines.length; i++) ui.print(t, lines[i], 8, 30 + i * 11, 1)
                 // a little cable picture
                 t.fillRect(20, 92, 30, 8, 13); t.fillRect(50, 95, 50, 2, 14); t.fillRect(100, 92, 30, 8, 10)
@@ -79,6 +85,9 @@ namespace explore {
         frozen = false
         lastSample = 0
         gone = false
+        info: string[] = null       // INFO text, wrapped once (it was decoded and wrapped every frame)
+        regText: string[] = null    // DATA tab of an output: registers and commands, split once
+        cmdText: string = null
         constructor(public m: jd.Mod) {
             super()
             const e = m.e
@@ -92,6 +101,7 @@ namespace explore {
         get cur(): string { return this.tabs[this.tab] }
         tick() {
             if (!this.gone && jd.mods.indexOf(this.m) < 0) { this.gone = true; app.toast("Module unplugged") }
+            this.m.want(true)
             const now = control.millis()
             if (!this.frozen && now - this.lastSample >= 100 && this.m.vals.length) {
                 this.lastSample = now
@@ -211,12 +221,16 @@ namespace explore {
                 ui.small(t, m.hz + " readings/s   total " + m.n, 4, yy + 1, 13)
                 yy += 10
             } else if (e && e.isOutput) {
-                const regs = cat.regs(e.i).split(";")
+                if (!this.regText) {
+                    this.regText = cat.regs(e.i).split(";")
+                    const cm = cat.cmds(e.i)
+                    this.cmdText = cm ? "Commands: " + ui.fit(cm.split(";").join(", "), 15) : ""
+                }
+                const regs = this.regText
                 ui.small(t, "Registers you can set:", 4, yy, 5)
                 yy += 8
                 for (let i = 0; i < regs.length && yy < ui.bottom() - 30; i++) { ui.small(t, regs[i], 6, yy, 1); yy += 7 }
-                const cm = cat.cmds(e.i)
-                if (cm) { ui.small(t, "Commands: " + ui.fit(cm.split(";").join(", "), 15), 4, yy, 5); yy += 9 }
+                if (this.cmdText) { ui.small(t, this.cmdText, 4, yy, 5); yy += 9 }
             }
             ui.small(t, "events: " + m.evN, 4, yy, 5)
             yy += 8
@@ -224,8 +238,8 @@ namespace explore {
         }
         drawInfo(t: Image, y: number) {
             const m = this.m, e = m.e
-            const desc = e ? e.desc : "This service is not in the lab's catalog."
-            const lines = ui.wrap(desc, 25)
+            if (!this.info) this.info = ui.wrap(e ? e.desc : "This module type is not in the lab's catalogue.", 25)
+            const lines = this.info
             const max = Math.idiv(ui.bottom() - y - 34, 9)
             for (let i = 0; i < lines.length && i < max; i++) ui.print(t, lines[i], 3, y + 2 + i * 9, 1)
             let yy = y + 4 + Math.min(lines.length, max) * 9
