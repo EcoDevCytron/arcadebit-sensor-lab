@@ -54,7 +54,10 @@ namespace cat {
         fields: string[]
         get isSensor() { return this.kind == "S" || this.kind == "M" }
         get isOutput() { return this.kind == "O" }
-        get canRead() { return !!this.fmt && numeric(this.fmt) }
+        get canRead() { return !!this.fmt && this.pf.ok }
+        private _pf: Fmt = null
+        // the reading format, parsed once
+        get pf(): Fmt { if (!this._pf) this._pf = fmtOf(this.fmt); return this._pf }
         field(f: number): string {
             if (this.fields.length > f) return this.fields[f]
             return f == 0 ? "value" : "v" + (f + 1)
@@ -104,12 +107,29 @@ namespace cat {
         for (let i = 0; i < COUNT; i++) if (get(i).key == key) return i
         return -1
     }
-    export function groupName(g: number): string { return GROUPS.split("|")[g] }
+    let groupNames: string[] = null
+    export function groupName(g: number): string {
+        if (!groupNames) groupNames = GROUPS.split("|")
+        return groupNames[g]
+    }
+    // event names of entry i, decoded from the text blob once
+    const evCodes: number[][] = []
+    const evNames: string[][] = []
     export function eventName(i: number, code: number): string {
-        const s = evs(i)
-        if (s) for (const p of s.split(",")) {
-            const k = p.indexOf(":")
-            if (parseInt(p.substr(0, k)) == code) return p.substr(k + 1)
+        if (i >= 0 && i < COUNT) {
+            if (!evCodes[i]) {
+                const cs: number[] = [], ns: string[] = []
+                const s = evs(i)
+                if (s) for (const p of s.split(",")) {
+                    const k = p.indexOf(":")
+                    cs.push(parseInt(p.substr(0, k)))
+                    ns.push(p.substr(k + 1))
+                }
+                evCodes[i] = cs
+                evNames[i] = ns
+            }
+            const j = evCodes[i].indexOf(code)
+            if (j >= 0) return evNames[i][j]
         }
         if (code == 3) return "Change"
         return "Event " + code
@@ -117,13 +137,51 @@ namespace cat {
 
     // ---------- pack formats ----------
     // supports u8..u64, i8..i32, f32, f64, fixed point uA.B / iA.B,
-    // and "r: <one type>" (repeated until the end of the data)
+    // and "r: <one type>" (repeated until the end of the data).
+    // A format string is parsed once into a Fmt and kept: readings arrive
+    // many times a second, and parsing the text each time made a lot of
+    // garbage for the micro:bit (string splits on every Jacdac packet).
+    export class Fmt {
+        constructor() { }
+        ok = false             // only numbers
+        rep = false            // "r: ..." repeats until the data ends
+        nf: NumberFormat[] = []
+        bytes: number[] = []
+        div: number[] = []     // 2^fraction bits
+        wide: boolean[] = []   // 64-bit integer, read as two halves
+        bits: number[] = []
+        signed: boolean[] = []
+        size = 0               // bytes in one round
+    }
+    const fmtKeys: string[] = []
+    const fmtVals: Fmt[] = []
+    export function fmtOf(fmt: string): Fmt {
+        const i = fmtKeys.indexOf(fmt)
+        if (i >= 0) return fmtVals[i]
+        const f = new Fmt()
+        if (fmt) {
+            let s = fmt
+            if (s.indexOf("r: ") == 0) { s = s.substr(3); f.rep = true }
+            f.ok = true
+            for (const tok of s.split(" ")) {
+                const b = tokBits(tok)
+                if (b <= 0) { f.ok = false; break }
+                const c = tok.charAt(0)
+                f.nf.push(nf(tok))
+                f.bytes.push(b >> 3)
+                f.div.push(scale(tok))
+                f.wide.push(b >> 3 == 8 && c != "f")
+                f.bits.push(b)
+                f.signed.push(c == "i")
+                f.size += b >> 3
+            }
+        }
+        fmtKeys.push(fmt)
+        fmtVals.push(f)
+        return f
+    }
     export function numeric(fmt: string): boolean {
-        if (!fmt) return false
-        let f = fmt
-        if (f.indexOf("r: ") == 0) f = f.substr(3)
-        for (const tok of f.split(" ")) if (tokBits(tok) <= 0) return false
-        return true
+        return !!fmt && fmtOf(fmt).ok
     }
     function tokBits(tok: string): number {
         const c = tok.charAt(0)
@@ -147,54 +205,60 @@ namespace cat {
         for (let k = tokFrac(tok); k > 0; k--) s *= 2
         return s
     }
-    export function unpack(buf: Buffer, fmt: string): number[] {
-        const out: number[] = []
-        if (!buf || !numeric(fmt)) return out
-        let toks: string[]
-        let rep = false
-        if (fmt.indexOf("r: ") == 0) { toks = fmt.substr(3).split(" "); rep = true }
-        else toks = fmt.split(" ")
+    // reads the values of buf into out (reused: no new array), each times mul;
+    // returns how many values there were
+    export function unpackInto(buf: Buffer, f: Fmt, out: number[], mul: number): number {
+        let n = 0
+        if (!buf || !f.ok) { cut(out, 0); return 0 }
         let off = 0
+        const nt = f.nf.length
         do {
-            for (const tok of toks) {
-                const bytes = tokBits(tok) >> 3
-                if (off + bytes > buf.length) return out
+            for (let t = 0; t < nt; t++) {
+                const bytes = f.bytes[t]
+                if (off + bytes > buf.length) { cut(out, n); return n }
                 let v: number
-                if (bytes == 8 && tok.charAt(0) != "f")
-                    v = buf.getNumber(NumberFormat.UInt32LE, off) + buf.getNumber(NumberFormat.UInt32LE, off + 4) * 4294967296
-                else v = buf.getNumber(nf(tok), off)
-                out.push(v / scale(tok))
+                if (f.wide[t]) v = buf.getNumber(NumberFormat.UInt32LE, off) + buf.getNumber(NumberFormat.UInt32LE, off + 4) * 4294967296
+                else v = buf.getNumber(f.nf[t], off)
+                v = v / f.div[t] * mul
+                if (n < out.length) out[n] = v
+                else out.push(v)
+                n++
                 off += bytes
             }
-        } while (rep && off < buf.length)
+        } while (f.rep && off < buf.length)
+        cut(out, n)
+        return n
+    }
+    // shortens an array to n items (the simulator has no length setter)
+    export function cut(a: number[], n: number) {
+        while (a.length > n) a.pop()
+    }
+    export function unpack(buf: Buffer, fmt: string): number[] {
+        const out: number[] = []
+        unpackInto(buf, fmtOf(fmt), out, 1)
         return out
     }
     export function pack(fmt: string, vals: number[]): Buffer {
-        let toks: string[]
-        if (fmt.indexOf("r: ") == 0) {
-            const one = fmt.substr(3).split(" ")
-            toks = []
-            for (let i = 0; i < vals.length; i += one.length) for (const t of one) toks.push(t)
-        } else toks = fmt.split(" ")
-        let n = 0
-        for (const tok of toks) n += tokBits(tok) >> 3
-        const b = Buffer.create(n)
+        const f = fmtOf(fmt)
+        const nt = f.nf.length
+        if (!f.ok || !nt) return Buffer.create(0)
+        const rounds = f.rep ? Math.ceil(vals.length / nt) : 1
+        const b = Buffer.create(f.size * rounds)
         let off = 0
-        for (let i = 0; i < toks.length; i++) {
-            const tok = toks[i]
-            const bytes = tokBits(tok) >> 3
-            let v = (vals[i] || 0) * scale(tok)
-            if (tok.charAt(0) != "f") {
+        for (let i = 0; i < nt * rounds; i++) {
+            const t = i % nt
+            const bits = f.bits[t]
+            let v = (vals[i] || 0) * f.div[t]
+            if (f.nf[t] != NumberFormat.Float32LE && f.nf[t] != NumberFormat.Float64LE) {
                 v = Math.round(v)
-                const bits = tokBits(tok)
-                if (tok.charAt(0) == "u") v = ui.clamp(v, 0, bits >= 32 ? 4294967295 : (1 << bits) - 1)
+                if (!f.signed[t]) v = ui.clamp(v, 0, bits >= 32 ? 4294967295 : (1 << bits) - 1)
                 else if (bits < 32) v = ui.clamp(v, -(1 << (bits - 1)), (1 << (bits - 1)) - 1)
             }
-            if (bytes == 8 && tok.charAt(0) != "f") {
+            if (f.wide[t]) {
                 b.setNumber(NumberFormat.UInt32LE, off, v % 4294967296)
                 b.setNumber(NumberFormat.UInt32LE, off + 4, Math.floor(v / 4294967296))
-            } else b.setNumber(nf(tok), off, v)
-            off += bytes
+            } else b.setNumber(f.nf[t], off, v)
+            off += f.bytes[t]
         }
         return b
     }

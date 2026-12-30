@@ -61,6 +61,12 @@ namespace app {
 
     const REPEAT_DELAY = 350
     const REPEAT_EVERY = 90
+    // 20 frames a second, and every frame gives at least 15 ms back to the
+    // other fibers (Jacdac packet handling, sound, the display link). At 30
+    // frames a second with only 5 ms to spare, a slow frame left Jacdac too
+    // little time: packets queued up and modules dropped off the bus.
+    export const FRAME_MS = 50
+    const MIN_YIELD = 15
     export function start(first: Scr) {
         ui.H = screen.height
         push(first)
@@ -81,7 +87,7 @@ namespace app {
                 if (s) s.tick()
                 drawAll(screen)
                 control.__screen.update()
-                pause(Math.max(5, 33 - (control.millis() - now)))
+                pause(Math.max(MIN_YIELD, FRAME_MS - (control.millis() - now)))
             }
         })
     }

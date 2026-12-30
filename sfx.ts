@@ -27,11 +27,4 @@ namespace sfx {
         })
     }
     export function fail() { bg(fx(WaveShape.Sawtooth, 300, 150, 90, 250)) }
-    // a stand-in for the sound player / speech modules on practice modules
-    export function preview(i: number) {
-        if (!on) return
-        const f0 = [500, 1000, 2000, 300, 600, 900][i % 6]
-        const f1 = [800, 1000, 200, 3000, 1200, 1800][i % 6]
-        bg(fx(i == 3 ? WaveShape.Noise : WaveShape.Square, f0, f1, 100, 350))
-    }
 }

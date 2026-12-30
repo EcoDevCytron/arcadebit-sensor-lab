@@ -11,7 +11,7 @@ namespace ui {
     export const TOP = 12           // content starts under the header
     export function bottom() { return H - 11 }   // content ends above the footer
 
-    const GROUP_COL = [5, 6, 8, 12, 4, 10, 2, 13, 5, 12, 4, 14]
+    const GROUP_COL = [5, 6, 8, 12, 4, 10, 2, 5, 12, 4, 14]
     export function groupColor(g: number) { return GROUP_COL[g % GROUP_COL.length] }
 
     // ---------- numbers ----------
@@ -94,19 +94,6 @@ namespace ui {
         t.print(s, x, y + 1, o, image.font8)
         t.print(s, x, y, c, image.font8)
     }
-    // big digits: font8 scaled x2
-    let bigBuf: Image = null
-    export function big(t: Image, s: string, cx: number, y: number, c: number) {
-        const w = s.length * 6
-        if (!bigBuf || bigBuf.width < w) bigBuf = image.create(Math.max(w, 60), 8)
-        bigBuf.fill(0)
-        bigBuf.print(s, 0, 0, c, image.font8)
-        const x0 = cx - w
-        for (let x = 0; x < w; x++)
-            for (let yy = 0; yy < 8; yy++)
-                if (bigBuf.getPixel(x, yy)) t.fillRect(x0 + x * 2, y + yy * 2, 2, 2, c)
-    }
-
     // off-screen canvas used to clip scene drawing to a box
     let cv: Image = null
     export function canvas(w: number, h: number): Image {
